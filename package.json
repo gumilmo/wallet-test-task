@@ -7,19 +7,18 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
-    "format": "prettier --write \"src/**/*.ts\" ./config/prisma.config.ts -c ./config/.prettierrc",  
+    "dev": "node --env-file=.env.dev",
+    "format": "prettier --write \"src/**/*.ts\" ./config/prisma.config.ts -c ./config/.prettierrc",
     "lint": "eslint --fix -c ./config/eslint.config.mjs",
-	  
     "postinstall": "prisma generate",
     "build": "nest build",
-
-	"start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
+    "start:dev": "dotenv -e .env.dev -- nest start --watch",
+    "start:debug": "dotenv -e .env.dev -- nest start --debug --watch",
     "start:prod": "node dist/main",
-
-	"migrations:create": "prisma migrate dev --create-only --name$=npm_config_name && prisma generate"
-	"migrations:run:dev": "prisma migrate dev --config ./config/prisma.config.ts",
-	"migrations:run:prod": "prisma migrate prod --config ./config/prisma.config.ts"
+    "migrations:create": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts --create-only --name ${npm_config_name} && prisma generate",
+    "migrations:run:dev": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts",
+      "migrations:run:prod": "prisma migrate prod --config ./config/prisma.config.ts",
+	  "migrations:reset:dev": "dotenv -e .env.dev -- prisma migrate reset --config ./config/prisma.config.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",
@@ -32,6 +31,7 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "dotenv": "^18.0.10",
+    "dotenv-cli": "^11.1.0",
     "graphql": "^16.15.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
