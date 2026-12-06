@@ -7,14 +7,19 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "format": "prettier --write \"src/**/*.ts\" ./config/prisma.config.ts -c ./config/.prettierrc",  
+    "lint": "eslint --fix -c ./config/eslint.config.mjs",
+	  
     "postinstall": "prisma generate",
     "build": "nest build",
-    "format": "prettier --write \"src/**/*.ts\" prisma.config.ts",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
+
+	"start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
-    "lint": "eslint \"src/**/*.ts\" prisma.config.ts --fix"
+
+	"migrations:create": "prisma migrate dev --create-only --name$=npm_config_name && prisma generate"
+	"migrations:run:dev": "prisma migrate dev --config ./config/prisma.config.ts",
+	"migrations:run:prod": "prisma migrate prod --config ./config/prisma.config.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",
