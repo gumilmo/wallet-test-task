@@ -1,7 +1,7 @@
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
-  previewFetures = ["view"]
+  output   = "../../generated/prisma"
+  previewFeatures = ["views"]
 }
 
 datasource db {
@@ -67,4 +67,15 @@ enum TransactionType {
   BETWEEN_USERS
 
   @@map("transaction_type")
+}
+
+view MonthlyStats {
+  userId 		Int 		@map("user_id")
+  accountId		Int			@map("account_id")
+  income		Decimal		@map("income")
+  expense		Decimal		@map("expense")
+  monthBegin	String		@map("month_begin")
+  total			Int			@map("total")
+
+  @@map("monthly_stats")
 }

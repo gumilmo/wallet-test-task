@@ -10,7 +10,7 @@
     "dev": "node --env-file=.env.dev",
     "format": "prettier --write \"src/**/*.ts\" ./config/prisma.config.ts -c ./config/.prettierrc",
     "lint": "eslint --fix -c ./config/eslint.config.mjs",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate --config ./config/prisma.config.ts",
     "build": "nest build",
     "start:dev": "dotenv -e .env.dev -- nest start --watch",
     "start:debug": "dotenv -e .env.dev -- nest start --debug --watch",

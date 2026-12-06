@@ -5,9 +5,9 @@ import path from 'node:path';
 console.log(path.dirname('prisma/scheme.prisma'));
 
 export default defineConfig({
-  schema: '../prisma/schema.prisma',
+  schema: '../src/domain/migrations/prisma/schema.prisma',
   migrations: {
-    path: '../prisma/migrations',
+    path: '../src/domain/migrations/prisma/migrations',
   },
   datasource: {
     url: process.env.DATABASE_URL,
