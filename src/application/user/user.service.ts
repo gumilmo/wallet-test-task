@@ -39,6 +39,8 @@ export class UserService implements IUserService {
 		name: user.name,
 		monthlyStats: statistics,
 		accounts,
+		available: true,
+		transactions: []
 	  }
 	} catch (e) {
 

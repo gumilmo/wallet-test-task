@@ -1,1 +1,3 @@
-export interface ITransactionsRepository {}
+export interface ITransactionsRepository {
+  get
+}

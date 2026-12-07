@@ -3,6 +3,7 @@ import { BaseItemDto } from './base-item.dto.js';
 import { PagedResultDto } from './paged-result.dto.js';
 import { AccountDto } from './account.dto.js';
 import { StatisticsDto } from './statistics.dto.js';
+import { TransactionDto } from './transactions.dto.js';
 
 @InputType()
 export class GetUserInfoDto extends BaseItemDto<number> {
@@ -32,4 +33,10 @@ export class UserInfoDto extends BaseItemDto<number> {
 
   @Field(() => [StatisticsDto])
   monthlyStats: StatisticsDto[]
+
+  @Field(() => Boolean)
+  available: boolean;
+
+  @Field(() => [TransactionDto])
+  transactions: TransactionDto[]
 }

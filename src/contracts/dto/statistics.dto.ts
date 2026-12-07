@@ -5,12 +5,12 @@ export class StatisticsDto {
   @Field()
   month: string;
 
-  @Field(() => Int)
+  @Field()
   income: number;
 
-  @Field(() => Int)
+  @Field()
   expense: number;
 
-  @Field(() => Int)
+  @Field()
   count: number;
 }

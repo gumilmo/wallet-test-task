@@ -2,14 +2,25 @@ import { Injectable } from "@nestjs/common";
 import { IAccountsRepository } from "../../contracts/interfaces/repositories/accounts-repository.interface.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
 import { AccountModel } from "../generated/prisma/models.js";
+import { TransactionStatus } from "../generated/prisma/enums.js";
 
 @Injectable()
 export class AccountRepository implements IAccountsRepository<AccountModel> {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getAccountsByUserId(userId: number): Promise<AccountModel[]> {
+  async getAccountsByUserId(userId: number) {
     try {
-	  const result = await this.prisma.account.findMany({ where: { userId }});
+	  const result = await this.prisma.account.findMany({
+		where: { userId },
+		include: {
+		  outgoing: {
+			where: { status: { not: TransactionStatus.FAILED } },
+			select: { amount: true, createdAt: true, status: true, transactionType: true} },
+		  incoming: {
+		  	where: { status: { not: TransactionStatus.FAILED } },
+			select: { amount: true, createdAt: true, status: true, transactionType: true} }
+  		}
+	  });
 
 	  return result;
 	} catch (e) {
