@@ -1,9 +1,15 @@
 import { ApolloServerPluginLandingPageLocalDefault } from "@apollo/server/plugin/landingPage/default";
 import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
-import { Module } from "@nestjs/common";
 import { GraphQLModule } from "@nestjs/graphql";
-import { AppResolver } from "./app.resolver.js";
-import { PrismaModule } from "./prisma/prisma.module.js";
+import { PrismaModule } from "./infrastructure/prisma/prisma.module.js";
+import { Module } from "@nestjs/common";
+import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
+import { InternalModule } from './api/internal/internal.module.js';
+import { UserModule } from './application/user/user.module.js';
+import { AccountService } from './application/account/account.service.js';
+import { AccountModule } from './application/account/account.module.js';
+import { TransactionsService } from './application/transactions/transactions.service.js';
+import { TransactionsModule } from './application/transactions/transactions.module.js';
 
 @Module({
   imports: [
@@ -12,9 +18,12 @@ import { PrismaModule } from "./prisma/prisma.module.js";
       autoSchemaFile: true,
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
+	  path: '/api/graphql'
     }),
     PrismaModule,
+	UserTransactionsModule,
+	InternalModule
   ],
-  providers: [AppResolver],
+  providers: [],
 })
 export class AppModule {}
