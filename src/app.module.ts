@@ -10,6 +10,8 @@ import { AccountService } from './application/account/account.service.js';
 import { AccountModule } from './application/account/account.module.js';
 import { TransactionsService } from './application/transactions/transactions.service.js';
 import { TransactionsModule } from './application/transactions/transactions.module.js';
+import { APP_FILTER } from "@nestjs/core";
+import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { TransactionsModule } from './application/transactions/transactions.modu
 	UserTransactionsModule,
 	InternalModule
   ],
-  providers: [],
+  providers: [
+	{ provide: APP_FILTER, useClass: LoggingExceptionFilter }
+  ],
 })
 export class AppModule {}

@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { IAccountsRepository } from "../../contracts/interfaces/repositories/accounts-repository.interface.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
 import { AccountModel } from "../generated/prisma/models.js";
@@ -8,6 +8,8 @@ import { TransactionStatus } from "../generated/prisma/enums.js";
 export class AccountRepository implements IAccountsRepository<AccountModel> {
   constructor(private readonly prisma: PrismaService) {}
 
+  private readonly logger = new Logger(AccountRepository.name);
+  
   async getAccountsByUserId(userId: number) {
     try {
 	  const result = await this.prisma.account.findMany({
@@ -24,6 +26,7 @@ export class AccountRepository implements IAccountsRepository<AccountModel> {
 
 	  return result;
 	} catch (e) {
+	  this.logger.error(`Get accounts bu user id failed: ${e instanceof Error ? e.message : String(e)}`);
 
 	  throw new Error('Error occured while trying to get accounts from db for user ' + userId);
 	}

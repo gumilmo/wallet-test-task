@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { IUserService } from '../../contracts/interfaces/services/user-service.interface.js';
 import { PagedUserInfoDto, UserInfoDto } from '../../contracts/dto/user.dto.js';
 import { UsersRepository } from '../../domain/repositories/user.repository.js';
@@ -12,14 +12,19 @@ export class UserService implements IUserService {
 	private readonly accountService: AccountService,
 	private readonly statisticsService: StatisticsService
   ) {}
+
+  private readonly logger = new Logger(UserService.name);
   
   async getUsers(): Promise<PagedUserInfoDto> {
 	try {
+	  
 	  const items = (await this.repository.getUsers()).map(e => ({ id: e.id, name: e.name}));
 	  const totalCount = await this.repository.countUsers();
 	  
 	  return { items, totalCount }
 	} catch (e) {
+	  const err = e instanceof Error ? e : String(e);
+	  this.logger.error(`Get Users failed: ${e instanceof Error ? e.message : String(e)}`);
 
 	  throw new Error('Unable to get list of users');
 	}

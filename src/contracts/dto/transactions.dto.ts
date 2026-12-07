@@ -60,5 +60,8 @@ export class CreateSendTransactionDto {
   amount: number;
 
   @Field(() => Int)
+  fromAccountId: number
+
+  @Field(() => Int)
   toAccountId: number;
 }

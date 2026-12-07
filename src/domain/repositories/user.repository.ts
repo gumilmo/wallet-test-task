@@ -1,4 +1,4 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { IUsersRepository } from "../../contracts/interfaces/repositories/users-repository.interface.js";
 import { UserModel } from "../generated/prisma/models.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
@@ -6,6 +6,8 @@ import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
 @Injectable()
 export class UsersRepository implements IUsersRepository<UserModel> {
   constructor(private readonly prisma: PrismaService) {}
+
+  private readonly logger = new Logger(UsersRepository.name);
   
   async getUsers(): Promise<UserModel[]> {
 	try {
@@ -13,7 +15,8 @@ export class UsersRepository implements IUsersRepository<UserModel> {
 
 	  return result;
 	} catch (e) {
-
+	  this.logger.error(`Get users list failed: ${e instanceof Error ? e.message : String(e)}`);
+	  
 	  throw new Error('Error occured while trying to get users from db');
 	}
   }
@@ -24,6 +27,7 @@ export class UsersRepository implements IUsersRepository<UserModel> {
 
 	  return result;
 	} catch (e) {
+	  this.logger.error(`Get user by name failed: ${e instanceof Error ? e.message : String(e)}`);
 
 	  throw new Error(`Error occured while trying to get user: ${name} from db`);
 	}
@@ -33,6 +37,8 @@ export class UsersRepository implements IUsersRepository<UserModel> {
 	try {
 	  return await this.prisma.user.count();
 	} catch (e) {
+	  this.logger.error(`Count users failed: ${e instanceof Error ? e.message : String(e)}`);
+	  
 	  throw new Error('Unable to count users');
 	}
   }
