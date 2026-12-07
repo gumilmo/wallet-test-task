@@ -1,3 +1,10 @@
+-- 2026-12-08 Добавил сброс автоинкремента по id, чтобы нормально работала вставка
+SELECT setval(
+  pg_get_serial_sequence('transactions', 'id'),
+  COALESCE((SELECT MAX(id) FROM transactions), 0) + 1,
+  false
+);
+
 -- CreateTable
 CREATE TABLE "transactions_parents" (
     "id" SERIAL NOT NULL,

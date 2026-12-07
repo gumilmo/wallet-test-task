@@ -1,6 +1,6 @@
 import { Field, InputType, Int, ObjectType } from "@nestjs/graphql";
 
-export type TransactionStatus = 'COMPLETE' | 'HELD' | 'FAILED';
+export type TransactionStatus = 'NEW' | 'COMPLETE' | 'HELD' | 'FAILED';
 export type TransactionType = 'INCOMING' | 'OUTCOMING' | 'BETWEEN_USERS';
 
 @ObjectType()
@@ -20,10 +20,10 @@ export class TransactionInfoDto {
   @Field()
   amount: number;
 
-  @Field(() => Int)
+  @Field(() => Int, { nullable: true })
   accountFromId: number | null;
 
-  @Field(() => Int)
+  @Field(() => Int, { nullable: true })
   accountToId: number | null;
 
   @Field()
@@ -34,9 +34,6 @@ export class TransactionInfoDto {
 
   @Field()
   transactionType: TransactionType;
-
-  @Field()
-  recipientId?: number;
 
   @Field(() => [TransactionInfoDto])
   children: TransactionInfoDto[];

@@ -32,7 +32,7 @@ model Transaction {
   accountFromId 			Int?               	 		@map("account_from")
   accountToId   			Int?               	 		@map("account_to")
   amount        			Decimal						@db.Decimal(10, 2)
-  status        			TransactionStatus			@default(INPROCESS)
+  status        			TransactionStatus			@default(NEW)
   createdAt     			DateTime          	 		@map("created_at") @default(now()) @db.Timestamptz(3)
   updatedAt				    DateTime?					@map("updated_at") @default(now()) @db.Timestamptz(3)
   accountFrom   			Account?           	 		@relation("from", fields: [accountFromId], references: [id])
@@ -65,7 +65,7 @@ model TransactionsQueue {
 }
 
 enum TransactionStatus {
-  INPROCESS
+  NEW
   HELD
   COMPLETED
   FAILED

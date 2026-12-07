@@ -18,7 +18,7 @@
     "migrations:create": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts --create-only --name ${npm_config_name} && prisma generate",
     "migrations:run:dev": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts",
     "migrations:run:prod": "prisma migrate prod --config ./config/prisma.config.ts",
-	"migrations:reset:dev": "dotenv -e .env.dev -- prisma migrate reset --config ./config/prisma.config.ts"
+    "migrations:reset:dev": "dotenv -e .env.dev -- prisma migrate reset --config ./config/prisma.config.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",
@@ -33,9 +33,11 @@
     "dotenv": "^18.0.10",
     "dotenv-cli": "^11.1.0",
     "graphql": "^16.15.0",
+    "nest-winston": "^2.0.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.18.0",

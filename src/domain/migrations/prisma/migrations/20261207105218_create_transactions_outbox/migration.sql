@@ -2,10 +2,10 @@
 CREATE TYPE "TransactionQueueStatus" AS ENUM ('INQUEUE', 'INPROCESS', 'FAILED');
 
 -- AlterEnum
-ALTER TYPE "transaction_status" ADD VALUE 'INPROCESS';
+ALTER TYPE "transaction_status" ADD VALUE 'NEW';
 
 -- AlterTable
-ALTER TABLE "transactions" ALTER COLUMN "status" SET DEFAULT 'INPROCESS';
+ALTER TABLE "transactions" ALTER COLUMN "status" SET DEFAULT 'NEW';
 
 -- CreateTable
 CREATE TABLE "transactions_queue" (

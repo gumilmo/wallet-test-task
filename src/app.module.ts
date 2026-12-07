@@ -5,11 +5,6 @@ import { PrismaModule } from "./infrastructure/prisma/prisma.module.js";
 import { Module } from "@nestjs/common";
 import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
 import { InternalModule } from './api/internal/internal.module.js';
-import { UserModule } from './application/user/user.module.js';
-import { AccountService } from './application/account/account.service.js';
-import { AccountModule } from './application/account/account.module.js';
-import { TransactionsService } from './application/transactions/transactions.service.js';
-import { TransactionsModule } from './application/transactions/transactions.module.js';
 import { APP_FILTER } from "@nestjs/core";
 import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
 
@@ -27,7 +22,7 @@ import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
 	InternalModule
   ],
   providers: [
-	{ provide: APP_FILTER, useClass: LoggingExceptionFilter }
+	//{ provide: APP_FILTER, useClass: LoggingExceptionFilter }
   ],
 })
 export class AppModule {}

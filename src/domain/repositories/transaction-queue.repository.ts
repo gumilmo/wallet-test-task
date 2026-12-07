@@ -10,31 +10,23 @@ import {
 @Injectable()
 export class TransactionQueueRepository implements ITransactionQueueRepository<TransactionsQueueModel> {
   constructor(private readonly prisma: PrismaService) {}
-
-  private readonly logger = new Logger(TransactionQueueRepository.name);
   
   async insertToQueue(transactionId: number): Promise<TransactionsQueueModel | null> {
-	try {
-	  const transaction = await this.prisma.transaction.findFirst({
-		where: { id: transactionId, status: TransactionStatus.INPROCESS }
-	  });
+	const transaction = await this.prisma.transaction.findFirst({
+	  where: { id: transactionId, status: TransactionStatus.NEW }
+	});
 
-	  if (transaction === null) return null;
+	if (transaction === null) return null;
 
-	  const result = await this.prisma.transactionsQueue.create({
-		data: {
-		  transactionId: transaction.id,
-		  createdAt: new Date(),
-		  status: TransactionQueueDbStatus.INQUEUE
-		}
-	  });
-	  
-	  return result;
-	} catch (e) {
-	  this.logger.error(`Insert to queue failed: ${e instanceof Error ? e.message : String(e)}`);
-	  
-	  throw new Error('Unable to instert transaction to queue in db ' + transactionId);
-	}
+	const result = await this.prisma.transactionsQueue.create({
+	  data: {
+		transactionId: transaction.id,
+		createdAt: new Date(),
+		status: TransactionQueueDbStatus.INQUEUE
+	  }
+	});
+
+	return result;
   }
 
   async updateQueueStatus(data: {
@@ -42,11 +34,6 @@ export class TransactionQueueRepository implements ITransactionQueueRepository<T
 	status: TransactionQueueStatus;
 	errorMessage?: string;
   }): Promise<void> {
-	try {
-
-	} catch (e) {
-
-	}
   }
   
   async processFromQueue(queueItemId: number): Promise<void> {

@@ -5,67 +5,67 @@ import {
   CreateDepositTransactionDto,
   CreateChargeTransactionDto,
   CreateSendTransactionDto,
-  TransactionStatus,
-  TransactionType
+  TransactionStatus
 } from '../../contracts/dto/transactions.dto.js';
 import { TransactionId } from '../../contracts/types.js';
 import { TransactionsRepository } from '../../domain/repositories/transactions.repository.js';
+import { TransactionType } from '../../domain/generated/prisma/enums.js';
+import { TransactionQueueRepository } from '../../domain/repositories/transaction-queue.repository.js';
 
 type TransactionEntity = Awaited<ReturnType<TransactionsRepository['getTransactionById']>>;
 
 @Injectable()
 export class TransactionsService implements ITransactionService {
   constructor(
-	private readonly repositroy: TransactionsRepository
+	private readonly repositroy: TransactionsRepository,
+	private readonly queueRepository: TransactionQueueRepository
   ) {}
   
   async getById(id: number): Promise<TransactionInfoDto | null> {
-    try {
-	  const transaction = await this.repositroy.getTransactionById(id);
+	const transaction = await this.repositroy.getTransactionById(id);
 
-	  if (transaction === null) return null;
+	if (transaction === null) return null;
 
-	  const result: TransactionInfoDto = this.mapEntityToDto(transaction);
-
-	  return result;
-	} catch (e) {
-	  throw new Error('Unable to get transaction ' + id);
-	}
+	const result: TransactionInfoDto = this.mapEntityToDto(transaction);
+	
+	return result;
   }
 
   async createDepositTransaction(data: CreateDepositTransactionDto): Promise<TransactionId> {
-    try {
-	  const transaction = await this.repositroy.insertTransaction({ amount: data.amount, accountToId: data.userAccountId });
+	const transaction = await this.repositroy.insertTransaction({
+	  amount: data.amount,
+	  accountToId: data.userAccountId,
+	  type: TransactionType.INCOMING
+	});
+
+	await this.queueRepository.insertToQueue(transaction.id);
 	  
-	  return transaction.id;
-	} catch (e) {
-	  
-	  throw new Error('Unable to create deposit transaction');
-	}
+	return transaction.id;
   }
 
   async createChargeTransaction(data: CreateChargeTransactionDto): Promise<TransactionId> {
-    try {
-	  const transaction = await this.repositroy.insertTransaction({ amount: data.amount, accountFromId: data.userAccountId });
+	const transaction = await this.repositroy.insertTransaction({
+	  amount: data.amount,
+	  accountFromId: data.userAccountId,
+	  type: TransactionType.OUTCOMING
+	});
 
-	  return transaction.id;
-	} catch (e) {
-	  throw new Error('Unable to create deposit transaction');
-	}
+	await this.queueRepository.insertToQueue(transaction.id);
+
+	return transaction.id;
   }
 
   async createSendTransaction(data: CreateSendTransactionDto): Promise<TransactionId> {
-    try {
-	  const transaction = await this.repositroy.insertTransaction({
-		amount: data.amount,
-		accountFromId: data.fromAccountId,
-		accountToId: data.toAccountId
-	  });
+	const transaction = await this.repositroy.insertTransaction({
+	  amount: data.amount,
+	  accountFromId: data.fromAccountId,
+	  accountToId: data.toAccountId,
+	  type: TransactionType.BETWEEN_USERS
+	});
 
-	  return transaction.id;
-	} catch (e) {
-	  throw new Error('Unable to create deposit transaction');
-	}
+	await this.queueRepository.insertToQueue(transaction.id);
+
+	return transaction.id;
   }
 
   private mapEntityToDto(entity: TransactionEntity): TransactionInfoDto {
