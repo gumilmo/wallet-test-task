@@ -9,13 +9,14 @@ export class AccountService implements IAccountService {
 
   async getAccountsByUserId(userId: number): Promise<AccountDto[]> {
   	try {
+	  // TODO тяжелая трансформация. Сделать через запрос
 	  const result = (await this.repository.getAccountsByUserId(userId)).map(a => ({
 		id: a.id,
 		userId: a.userId,
 		currency: a.currency,
 		incomingTransaction: a.incoming,
-		outcomingTransaction: a.outgoing,
-		outcominAmount: a.outgoing.map(x => x.amount.toNumber()),
+		outcomingTransaction: a.outcoming,
+		outcominAmount: a.outcoming.map(x => x.amount.toNumber()),
 		incomingAmount: a.incoming.map(x => x.amount.toNumber()),
 	  })).map(x => ({
 		id: x.id,

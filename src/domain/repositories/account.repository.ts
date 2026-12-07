@@ -13,7 +13,7 @@ export class AccountRepository implements IAccountsRepository<AccountModel> {
 	  const result = await this.prisma.account.findMany({
 		where: { userId },
 		include: {
-		  outgoing: {
+		  outcoming: {
 			where: { status: { not: TransactionStatus.FAILED } },
 			select: { amount: true, createdAt: true, status: true, transactionType: true} },
 		  incoming: {

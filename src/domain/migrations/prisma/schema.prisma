@@ -17,12 +17,12 @@ model User {
 }
 
 model Account {
-  id       Int           @id @default(autoincrement())
-  userId   Int           @map("user_id")
-  currency String        @db.Char(3)
-  user     User          @relation(fields: [userId], references: [id])
-  outgoing Transaction[] @relation("from")
-  incoming Transaction[] @relation("to")
+  id       	Int           	@id @default(autoincrement())
+  userId   	Int           	@map("user_id")
+  currency 	String        	@db.Char(3)
+  user     	User          	@relation(fields: [userId], references: [id])
+  outcoming Transaction[] 	@relation("from")
+  incoming 	Transaction[] 	@relation("to")
 
   @@map("accounts")
 }
@@ -32,8 +32,9 @@ model Transaction {
   accountFromId 			Int?               	 		@map("account_from")
   accountToId   			Int?               	 		@map("account_to")
   amount        			Decimal						@db.Decimal(10, 2)
-  status        			TransactionStatus
-  createdAt     			DateTime          	 		@map("created_at") @db.Timestamptz(3)
+  status        			TransactionStatus			@default(INPROCESS)
+  createdAt     			DateTime          	 		@map("created_at") @default(now()) @db.Timestamptz(3)
+  updatedAt				    DateTime?					@map("updated_at") @default(now()) @db.Timestamptz(3)
   accountFrom   			Account?           	 		@relation("from", fields: [accountFromId], references: [id])
   accountTo     			Account?           	 		@relation("to", fields: [accountToId], references: [id])
   childTransaction			TransactionParent[]  		@relation("child")
@@ -53,7 +54,18 @@ model TransactionParent {
   @@map("transactions_parents")
 }
 
+model TransactionsQueue {
+  id				Int							@id @default(autoincrement())
+  transactionId		Int							@map("transaction_id")
+  createdAt     	DateTime    				@map("created_at") @db.Timestamptz(3)
+  status			TransactionQueueStatus		@map("status") @default(INQUEUE)
+  errorMessage		String?						@map("error_message")
+
+  @@map("transactions_queue")
+}
+
 enum TransactionStatus {
+  INPROCESS
   HELD
   COMPLETED
   FAILED
@@ -67,6 +79,12 @@ enum TransactionType {
   BETWEEN_USERS
 
   @@map("transaction_type")
+}
+
+enum TransactionQueueStatus {
+  INQUEUE
+  INPROCESS
+  FAILED
 }
 
 view MonthlyStats {
