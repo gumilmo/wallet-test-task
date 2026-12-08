@@ -1,4 +1,4 @@
-import { TransactionType } from "../../dto/transactions.dto.js";
+export type TransactionType = 'INCOMING' | 'OUTCOMING' | 'BETWEEN_USERS';
 
 export interface ITransactionsRepository<T> {
   getTransactionById(id: number): Promise<T | null>;

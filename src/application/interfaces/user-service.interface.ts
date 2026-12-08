@@ -1,4 +1,4 @@
-import { PagedUserInfoDto, UserInfoDto } from "../../dto/user.dto.js";
+import { PagedUserInfoDto, UserInfoDto } from "../dto/user.dto.js";
 
 export interface IUserService {
   getUsers(): Promise<PagedUserInfoDto>

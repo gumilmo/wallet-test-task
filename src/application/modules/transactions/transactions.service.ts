@@ -1,19 +1,11 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { ITransactionService } from '../../contracts/interfaces/services/transaction-service.interface.js';
-import {
-  TransactionInfoDto,
-  CreateDepositTransactionDto,
-  CreateChargeTransactionDto,
-  CreateSendTransactionDto,
-  TransactionStatus
-} from '../../contracts/dto/transactions.dto.js';
-import { TransactionId } from '../../contracts/types.js';
-import { TransactionsRepository } from '../../domain/repositories/transactions.repository.js';
-import { TransactionType } from '../../domain/generated/prisma/enums.js';
-import { TransactionQueueRepository } from '../../domain/repositories/transaction-queue.repository.js';
 import { AccountService } from '../account/account.service.js';
-
-type TransactionEntity = Awaited<ReturnType<TransactionsRepository['getTransactionById']>>;
+import { ITransactionService } from '../../interfaces/transaction-service.interface.js';
+import { TransactionsRepository, TransactionEntity } from '../../../infrastructure/repositories/transactions.repository.js';
+import { TransactionQueueRepository } from '../../../infrastructure/repositories/transaction-queue.repository.js';
+import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto, TransactionStatus } from '../../dto/transactions.dto.js';
+import { TransactionId } from '../../../common/types.js';
+import { TransactionType } from '../../../domain/generated/prisma/enums.js';
 
 @Injectable()
 export class TransactionsService implements ITransactionService {

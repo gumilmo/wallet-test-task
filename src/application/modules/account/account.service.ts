@@ -1,9 +1,9 @@
 import { Injectable, Inject } from '@nestjs/common';
-import { IAccountService } from '../../contracts/interfaces/services/account-service.interface.js';
-import { AccountRepository } from '../../domain/repositories/account.repository.js';
-import { AccountDto, Currency } from '../../contracts/dto/account.dto.js';
-import { UserId } from '../../contracts/types.js';
-import { AccountCacheRepository } from '../../domain/repositories/account-cache.repository.js';
+import { IAccountService } from '../../interfaces/account-service.interface.js';
+import { AccountRepository } from '../../../infrastructure/repositories/account.repository.js';
+import { AccountCacheRepository } from '../../../infrastructure/repositories/account-cache.repository.js';
+import { AccountDto, Currency } from '../../dto/account.dto.js';
+import { UserId } from '../../../common/types.js';
 
 @Injectable()
 export class AccountService implements IAccountService {

@@ -1,8 +1,8 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
-import { GetUserInfoDto, PagedUserInfoDto, UserInfoDto } from '../../contracts/dto/user.dto.js';
-import { UserService } from '../../application/user/user.service.js';
-import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto } from '../../contracts/dto/transactions.dto.js';
-import { TransactionsService } from '../../application/transactions/transactions.service.js';
+import { GetUserInfoDto, PagedUserInfoDto, UserInfoDto } from '../../application/dto/user.dto.js';
+import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto } from '../../application/dto/transactions.dto.js';
+import { TransactionsService } from '../../application/modules/transactions/transactions.service.js';
+import { UserService } from '../../application/modules/user/user.service.js';
 
 @Resolver()
 export class UserTransactionsResolver {

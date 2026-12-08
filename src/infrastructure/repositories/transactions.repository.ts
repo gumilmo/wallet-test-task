@@ -1,8 +1,10 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { ITransactionsRepository } from "../../contracts/interfaces/repositories/transactions-repository.interface.js";
-import { TransactionModel } from "../generated/prisma/models.js";
-import { TransactionStatus, TransactionType } from "../generated/prisma/client.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
+import { ITransactionsRepository } from "../../domain/repositories/transactions-repository.interface.js";
+import { TransactionModel } from "../../domain/generated/prisma/models.js";
+import { TransactionStatus, TransactionType } from "../../domain/generated/prisma/enums.js";
+
+export type TransactionEntity = Awaited<ReturnType<TransactionsRepository['getTransactionById']>>;
 
 @Injectable()
 export class TransactionsRepository implements ITransactionsRepository<TransactionModel> {

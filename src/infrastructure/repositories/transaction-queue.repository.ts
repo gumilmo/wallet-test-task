@@ -1,11 +1,11 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { ITransactionQueueRepository, TransactionQueueStatus } from "../../contracts/interfaces/repositories/transactions-queue-repository.interface.js";
-import { TransactionsQueueModel } from "../generated/prisma/models.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
 import {
   TransactionQueueStatus as TransactionQueueDbStatus,
   TransactionStatus
-} from "../generated/prisma/enums.js";
+} from "../../domain/generated/prisma/enums.js";
+import { ITransactionQueueRepository, TransactionQueueStatus } from "../../domain/repositories/transactions-queue-repository.interface.js";
+import { TransactionsQueueModel } from "../../domain/generated/prisma/models.js";
 
 @Injectable()
 export class TransactionQueueRepository implements ITransactionQueueRepository<TransactionsQueueModel> {

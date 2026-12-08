@@ -1,9 +1,9 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { IUserService } from '../../contracts/interfaces/services/user-service.interface.js';
-import { PagedUserInfoDto, UserInfoDto } from '../../contracts/dto/user.dto.js';
-import { UsersRepository } from '../../domain/repositories/user.repository.js';
 import { AccountService } from '../account/account.service.js';
 import { StatisticsService } from '../statistics/statistics.service.js';
+import { PagedUserInfoDto, UserInfoDto } from '../../dto/user.dto.js';
+import { IUserService } from '../../interfaces/user-service.interface.js';
+import { UsersRepository } from '../../../infrastructure/repositories/user.repository.js';
 
 @Injectable()
 export class UserService implements IUserService {

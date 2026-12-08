@@ -1,8 +1,8 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { IAccountsRepository } from "../../contracts/interfaces/repositories/accounts-repository.interface.js";
-import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
-import { AccountModel } from "../generated/prisma/models.js";
-import { TransactionStatus } from "../generated/prisma/enums.js";
+import { IAccountsRepository } from "../../domain/repositories/accounts-repository.interface.js";
+import { AccountModel } from "../../domain/generated/prisma/models.js";
+import { PrismaService } from "../prisma/prisma.service.js";
+import { TransactionStatus } from "../../domain/generated/prisma/enums.js";
 
 @Injectable()
 export class AccountRepository implements IAccountsRepository<AccountModel> {

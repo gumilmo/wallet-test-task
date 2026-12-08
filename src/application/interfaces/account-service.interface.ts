@@ -1,5 +1,5 @@
-import { AccountDto } from "../../dto/account.dto.js";
-import { UserId } from "../../types.js";
+import { UserId } from "../../common/types.js";
+import { AccountDto } from "../dto/account.dto.js";
 
 export interface IAccountService {
   getAccountsByUserId(userId: number): Promise<AccountDto[]>;

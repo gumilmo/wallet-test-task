@@ -1,8 +1,8 @@
 import { Injectable, Inject, Logger } from "@nestjs/common";
-import { IStatisticsService } from "../../contracts/interfaces/services/statistics-service.interface.js";
-import { StatisticsDto } from "../../contracts/dto/statistics.dto.js";
-import { StatisticsRepository } from "../../domain/repositories/statistics.repository.js";
 import { Cron } from '@nestjs/schedule';
+import { IStatisticsService } from "../../interfaces/statistics-service.interface.js";
+import { StatisticsRepository } from "../../../infrastructure/repositories/statistics.repository.js";
+import { StatisticsDto } from "../../dto/statistics.dto.js";
 
 @Injectable()
 export class StatisticsService implements IStatisticsService {

@@ -1,7 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { IStatisticsRepository } from "../../contracts/interfaces/repositories/statistics-repository.interface.js";
-import { MonthlyStatsModel } from "../generated/prisma/models.js";
 import { PrismaService } from "../../infrastructure/prisma/prisma.service.js";
+import { MonthlyStatsModel } from "../../domain/generated/prisma/models.js";
+import { IStatisticsRepository } from "../../domain/repositories/statistics-repository.interface.js";
 
 @Injectable()
 export class StatisticsRepository implements IStatisticsRepository<MonthlyStatsModel> {  

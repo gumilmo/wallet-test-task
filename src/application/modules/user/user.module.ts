@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { UserService } from './user.service.js';
-import { UsersRepository } from '../../domain/repositories/user.repository.js';
 import { AccountModule } from '../account/account.module.js';
 import { StatisticsModule } from '../statistics/statistics.module.js';
+import { UsersRepository } from '../../../infrastructure/repositories/user.repository.js';
 
 @Module({
   imports: [AccountModule, StatisticsModule],

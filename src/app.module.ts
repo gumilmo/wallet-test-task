@@ -6,7 +6,6 @@ import { Module } from "@nestjs/common";
 import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
 import { InternalModule } from './api/internal/internal.module.js';
 import { APP_FILTER } from "@nestjs/core";
-import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
 import { RedisModule } from "./infrastructure/redis/redis.module.js";
 import { ScheduleModule } from '@nestjs/schedule';
 import { DateTimeResolver } from 'graphql-scalars';

@@ -1,5 +1,5 @@
-import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto } from "../../dto/transactions.dto.js";
-import { TransactionId } from "../../types.js";
+import { TransactionId } from "../../common/types.js";
+import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto } from "../dto/transactions.dto.js";
 
 export interface ITransactionService {
   getById(id: number): Promise<TransactionInfoDto | null>;
