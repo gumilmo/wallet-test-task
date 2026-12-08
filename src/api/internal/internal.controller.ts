@@ -1,4 +1,9 @@
-import { Controller } from '@nestjs/common';
+import { Controller, Get } from "@nestjs/common";
 
-@Controller('internal')
-export class InternalController {}
+@Controller("internal")
+export class InternalController {
+  @Get("health")
+  async health() {
+    return { ok: true, time: new Date() };
+  }
+}

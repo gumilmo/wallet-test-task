@@ -4,12 +4,12 @@ import { GraphQLModule } from "@nestjs/graphql";
 import { PrismaModule } from "./infrastructure/prisma/prisma.module.js";
 import { Module } from "@nestjs/common";
 import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
-import { InternalModule } from './api/internal/internal.module.js';
+import { InternalModule } from "./api/internal/internal.module.js";
 import { RedisModule } from "./infrastructure/redis/redis.module.js";
-import { ScheduleModule } from '@nestjs/schedule';
-import { ThrottlerModule } from '@nestjs/throttler';
-import { BullModule } from '@nestjs/bullmq';
-import { EventEmitterModule } from '@nestjs/event-emitter';
+import { ScheduleModule } from "@nestjs/schedule";
+import { ThrottlerModule } from "@nestjs/throttler";
+import { BullModule } from "@nestjs/bullmq";
+import { EventEmitterModule } from "@nestjs/event-emitter";
 
 @Module({
   imports: [
@@ -18,37 +18,37 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
       autoSchemaFile: true,
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
-	  path: '/api/graphql',
-	  context: ({ req, res }) => ({ req, res }),
+      path: "/api/graphql",
+      context: ({ req, res }) => ({ req, res }),
     }),
-	ThrottlerModule.forRoot([
-	  {
-        name: 'short',
+    ThrottlerModule.forRoot([
+      {
+        name: "short",
         ttl: 1000,
         limit: 5,
       },
       {
-        name: 'medium',
+        name: "medium",
         ttl: 10000,
-        limit: 20
+        limit: 20,
       },
       {
-        name: 'long',
+        name: "long",
         ttl: 60000,
-        limit: 100
-      }
+        limit: 100,
+      },
     ]),
-	BullModule.forRoot({
+    BullModule.forRoot({
       connection: {
-		url: process.env.REDIS_URL
+        url: process.env.REDIS_URL,
       },
     }),
     EventEmitterModule.forRoot(),
-	ScheduleModule.forRoot(),
+    ScheduleModule.forRoot(),
     PrismaModule,
-	RedisModule,
-	UserTransactionsModule,
-	InternalModule,
+    RedisModule,
+    UserTransactionsModule,
+    InternalModule,
   ],
   providers: [],
 })

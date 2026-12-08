@@ -1,7 +1,7 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
-import { TransactionDto } from './transactions.dto.js';
+import { TransactionDto } from "./transactions.dto.js";
 
-export type Currency = 'USD' | 'EUR' | 'GBR';
+export type Currency = "USD" | "EUR" | "GBR";
 
 @ObjectType()
 export class AccountDto {
@@ -12,11 +12,11 @@ export class AccountDto {
   userId: number;
 
   @Field()
-  currency: Currency
+  currency: Currency;
 
   @Field()
   balance: number;
 
   @Field(() => [TransactionDto])
-  transactions: TransactionDto[]
+  transactions: TransactionDto[];
 }

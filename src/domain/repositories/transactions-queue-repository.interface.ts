@@ -1,10 +1,10 @@
-export type TransactionQueueStatus = 'INQUEUE' | 'INPROCESS' | 'FAILED';
+export type TransactionQueueStatus = "INQUEUE" | "INPROCESS" | "FAILED";
 
 export interface ITransactionQueueRepository<T> {
   getById(id: number): Promise<T | null>;
-  
+
   getTransactionsToProcess(take: number): Promise<number[]>;
-  
+
   insertToQueue(transactionId: number): Promise<T | null>;
 
   setQueueItemsProcess(ids: number[]): Promise<void>;
@@ -13,4 +13,3 @@ export interface ITransactionQueueRepository<T> {
 
   deleteQueueItem(id: number): Promise<void>;
 }
-

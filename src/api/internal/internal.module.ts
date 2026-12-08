@@ -1,7 +1,7 @@
-import { Module } from '@nestjs/common';
-import { InternalController } from './internal.controller.js';
+import { Module } from "@nestjs/common";
+import { InternalController } from "./internal.controller.js";
 
 @Module({
-  controllers: [InternalController]
+  controllers: [InternalController],
 })
 export class InternalModule {}

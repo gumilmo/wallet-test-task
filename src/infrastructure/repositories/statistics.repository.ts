@@ -4,16 +4,18 @@ import { MonthlyStatsModel } from "../../domain/generated/prisma/models.js";
 import { IStatisticsRepository } from "../../domain/repositories/statistics-repository.interface.js";
 
 @Injectable()
-export class StatisticsRepository implements IStatisticsRepository<MonthlyStatsModel> {  
+export class StatisticsRepository implements IStatisticsRepository<MonthlyStatsModel> {
   constructor(private readonly prisma: PrismaService) {}
-  
-  async getStatisticsByUserId(userId: number): Promise<MonthlyStatsModel[]> {
-	const result = await this.prisma.monthlyStats.findMany({ where: { userId }});
 
-	return result;
+  async getStatisticsByUserId(userId: number): Promise<MonthlyStatsModel[]> {
+    const result = await this.prisma.monthlyStats.findMany({
+      where: { userId },
+    });
+
+    return result;
   }
 
   async refreshStatistics(): Promise<void> {
-	await this.prisma.$executeRaw`REFRESH MATERIALIZED VIEW monthly_stats;`;
+    await this.prisma.$executeRaw`REFRESH MATERIALIZED VIEW monthly_stats;`;
   }
 }
