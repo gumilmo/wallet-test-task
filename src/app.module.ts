@@ -5,10 +5,9 @@ import { PrismaModule } from "./infrastructure/prisma/prisma.module.js";
 import { Module } from "@nestjs/common";
 import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
 import { InternalModule } from './api/internal/internal.module.js';
-import { APP_FILTER } from "@nestjs/core";
 import { RedisModule } from "./infrastructure/redis/redis.module.js";
 import { ScheduleModule } from '@nestjs/schedule';
-import { DateTimeResolver } from 'graphql-scalars';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
@@ -18,15 +17,31 @@ import { DateTimeResolver } from 'graphql-scalars';
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
 	  path: '/api/graphql',
+	  context: ({ req, res }) => ({ req, res }),
     }),
+	ThrottlerModule.forRoot([
+	  {
+        name: 'short',
+        ttl: 1000,
+        limit: 5,
+      },
+      {
+        name: 'medium',
+        ttl: 10000,
+        limit: 20
+      },
+      {
+        name: 'long',
+        ttl: 60000,
+        limit: 100
+      }
+    ]),
 	ScheduleModule.forRoot(),
     PrismaModule,
 	RedisModule,
 	UserTransactionsModule,
 	InternalModule,
   ],
-  providers: [
-	//{ provide: APP_FILTER, useClass: LoggingExceptionFilter }
-  ],
+  providers: [],
 })
 export class AppModule {}

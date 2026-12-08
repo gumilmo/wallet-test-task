@@ -3,6 +3,7 @@ import { GetUserInfoDto, PagedUserInfoDto, UserInfoDto } from '../../application
 import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto } from '../../application/dto/transactions.dto.js';
 import { TransactionsService } from '../../application/modules/transactions/transactions.service.js';
 import { UserService } from '../../application/modules/user/user.service.js';
+import { Throttle } from '@nestjs/throttler';
 
 @Resolver()
 export class UserTransactionsResolver {
@@ -15,7 +16,8 @@ export class UserTransactionsResolver {
   async users(): Promise<PagedUserInfoDto> {
 	return await this.userService.getUsers();
   }
-  
+
+  @Throttle({ short: { limit: 2, ttl: 5000 } })
   @Query(() => UserInfoDto)
   async user(@Args('filter') filter: GetUserInfoDto): Promise<UserInfoDto | null> {
     return await this.userService.getUserByName(filter.name);
