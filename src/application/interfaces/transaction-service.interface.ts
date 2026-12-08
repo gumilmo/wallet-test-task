@@ -9,4 +9,6 @@ export interface ITransactionService {
   createChargeTransaction(data: CreateChargeTransactionDto): Promise<TransactionId>;
 
   createSendTransaction(data: CreateSendTransactionDto): Promise<TransactionId>;
+
+  completeTransaction(payload: {transactionId: number}): Promise<void>;
 }

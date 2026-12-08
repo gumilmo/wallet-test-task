@@ -1,15 +1,16 @@
 export type TransactionQueueStatus = 'INQUEUE' | 'INPROCESS' | 'FAILED';
 
 export interface ITransactionQueueRepository<T> {
-  insertToQueue(transactionId: number): Promise<T | null>;
+  getById(id: number): Promise<T | null>;
   
-  updateQueueStatus(data: {
-	id: number,
-	status: TransactionQueueStatus,
-	errorMessage?: string
-  }): Promise<void>;
+  getTransactionsToProcess(take: number): Promise<number[]>;
+  
+  insertToQueue(transactionId: number): Promise<T | null>;
 
-  processFromQueue(queueItemId: number): Promise<void>;
+  setQueueItemsProcess(ids: number[]): Promise<void>;
 
+  setQueueItemFailed(id: number, errorMessage: string): Promise<void>;
+
+  deleteQueueItem(id: number): Promise<void>;
 }
 

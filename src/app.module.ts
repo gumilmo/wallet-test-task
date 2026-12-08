@@ -8,6 +8,8 @@ import { InternalModule } from './api/internal/internal.module.js';
 import { RedisModule } from "./infrastructure/redis/redis.module.js";
 import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { BullModule } from '@nestjs/bullmq';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
   imports: [
@@ -36,6 +38,12 @@ import { ThrottlerModule } from '@nestjs/throttler';
         limit: 100
       }
     ]),
+	BullModule.forRoot({
+      connection: {
+		url: process.env.REDIS_URL
+      },
+    }),
+    EventEmitterModule.forRoot(),
 	ScheduleModule.forRoot(),
     PrismaModule,
 	RedisModule,

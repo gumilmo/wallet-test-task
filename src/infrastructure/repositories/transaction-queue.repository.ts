@@ -10,6 +10,22 @@ import { TransactionsQueueModel } from "../../domain/generated/prisma/models.js"
 @Injectable()
 export class TransactionQueueRepository implements ITransactionQueueRepository<TransactionsQueueModel> {
   constructor(private readonly prisma: PrismaService) {}
+
+  async getById(id: number): Promise<TransactionsQueueModel | null> {
+	const result = await this.prisma.transactionsQueue.findFirst({ where: { id }});
+
+	return result;
+  }
+
+  async getTransactionsToProcess(take: number): Promise<number[]> {
+	const result = (await this.prisma.transactionsQueue.findMany({
+	  where: { status: TransactionQueueDbStatus.INQUEUE },
+	  select: { id: true },
+	  take: take
+	})).map(tq => tq.id);
+
+	return result;
+  }
   
   async insertToQueue(transactionId: number): Promise<TransactionsQueueModel | null> {
 	const transaction = await this.prisma.transaction.findFirst({
@@ -29,14 +45,23 @@ export class TransactionQueueRepository implements ITransactionQueueRepository<T
 	return result;
   }
 
-  async updateQueueStatus(data: {
-	id: number;
-	status: TransactionQueueStatus;
-	errorMessage?: string;
-  }): Promise<void> {
+  async setQueueItemsProcess(ids: number[]): Promise<void> {
+	await this.prisma.transactionsQueue.updateMany({
+	  where: { transactionId: { in: ids }},
+	  data: {
+		status: TransactionQueueDbStatus.INPROCESS
+	  }
+	});
   }
-  
-  async processFromQueue(queueItemId: number): Promise<void> {
-  	throw new Error("Method not implemented.");
+
+  async setQueueItemFailed(id: number, errorMessage: string): Promise<void> {
+	await this.prisma.transactionsQueue.update({
+	  where: { id },
+	  data: { status: TransactionQueueDbStatus.FAILED, errorMessage }
+	});
+  }
+
+  async deleteQueueItem(id: number): Promise<void> {
+	await this.prisma.transactionsQueue.delete({ where: { id } });
   }
 }

@@ -23,7 +23,7 @@ export class StatisticsService implements IStatisticsService {
 	return result;
   }
 
-  @Cron("10 * * * * *")
+  @Cron("59 * * * * *")
   async refreshStatistics(): Promise<void> {
 	try {
 	  await this.repository.refreshStatistics();

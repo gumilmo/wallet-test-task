@@ -1,14 +1,23 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import { AccountService } from '../account/account.service.js';
 import { ITransactionService } from '../../interfaces/transaction-service.interface.js';
 import { TransactionsRepository, TransactionEntity } from '../../../infrastructure/repositories/transactions.repository.js';
 import { TransactionQueueRepository } from '../../../infrastructure/repositories/transaction-queue.repository.js';
-import { CreateChargeTransactionDto, CreateDepositTransactionDto, CreateSendTransactionDto, TransactionInfoDto, TransactionStatus } from '../../dto/transactions.dto.js';
+import {
+  CreateChargeTransactionDto,
+  CreateDepositTransactionDto,
+  CreateSendTransactionDto,
+  TransactionInfoDto,
+  TransactionStatus
+} from '../../dto/transactions.dto.js';
 import { TransactionId } from '../../../common/types.js';
-import { TransactionType } from '../../../domain/generated/prisma/enums.js';
+import { TransactionStatus as TransactionDbStatus, TransactionType } from '../../../domain/generated/prisma/enums.js';
+import { OnEvent } from '@nestjs/event-emitter';
 
 @Injectable()
 export class TransactionsService implements ITransactionService {
+  private readonly logger = new Logger(TransactionsService.name)
+  
   constructor(
 	private readonly accountService: AccountService,
 	private readonly repositroy: TransactionsRepository,
@@ -40,7 +49,7 @@ export class TransactionsService implements ITransactionService {
 	return transaction.id;
   }
 
-  async createChargeTransaction(data: CreateChargeTransactionDto): Promise<TransactionId> {
+  async createChargeTransaction(data: CreateChargeTransactionDto): Promise<TransactionId>{
 	const transaction = await this.repositroy.insertTransaction({
 	  amount: data.amount,
 	  accountFromId: data.userAccountId,
@@ -53,7 +62,7 @@ export class TransactionsService implements ITransactionService {
 	await this.accountService.removeFromCacheByUserId(userId!);
 
 	return transaction.id;
-  }
+ }
 
   async createSendTransaction(data: CreateSendTransactionDto): Promise<TransactionId> {
 	const transaction = await this.repositroy.insertTransaction({
@@ -71,6 +80,26 @@ export class TransactionsService implements ITransactionService {
 	await this.accountService.removeFromCacheByUserId(secondUserId);
 
 	return transaction.id;
+    }
+
+  // TODO retry count 
+  @OnEvent('complete-transactions')
+  async completeTransaction(payload: { transactionId: number }): Promise<void> {
+	try {
+	  await this.repositroy.setStatus(payload.transactionId, TransactionDbStatus.COMPLETED);
+
+	  this.logger.log(`Transaction ${payload.transactionId} successfully complele`);
+	} catch (e) {
+	  const err = e as Error;
+
+	  this.logger.error(
+		`Error occured while trying to complete transaction ${payload.transactionId}` +
+	    `${err.message} ${err.stack}` +
+		`It will be going to queue`
+	  );
+
+	  await this.queueRepository.insertToQueue(payload.transactionId);
+	}
   }
 
   private mapEntityToDto(entity: TransactionEntity): TransactionInfoDto {

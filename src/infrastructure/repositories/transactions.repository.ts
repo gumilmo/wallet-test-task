@@ -23,7 +23,6 @@ export class TransactionsRepository implements ITransactionsRepository<Transacti
 
 	return result;
   }
-
   
   async insertTransaction(data: {
 	amount: number;
@@ -43,5 +42,12 @@ export class TransactionsRepository implements ITransactionsRepository<Transacti
 	});
 
 	return result;
+  }
+
+  async setStatus(transactionId: number, status: TransactionStatus): Promise<void> {
+	await this.prisma.transaction.update({
+	  where: { id: transactionId},
+	  data: { status: status }
+	})
   }
 }

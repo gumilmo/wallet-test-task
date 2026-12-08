@@ -1,3 +1,5 @@
+import { TransactionStatus } from "../generated/prisma/enums.js";
+
 export type TransactionType = 'INCOMING' | 'OUTCOMING' | 'BETWEEN_USERS';
 
 export interface ITransactionsRepository<T> {
@@ -9,4 +11,6 @@ export interface ITransactionsRepository<T> {
 	accountFromId?: number,
 	accountToId?: number
   }): Promise<T>;
+
+  setStatus(transactionId: number, status: TransactionStatus): Promise<void>;
 }
