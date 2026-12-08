@@ -36,7 +36,4 @@ export class UserInfoDto extends BaseItemDto<number> {
 
   @Field(() => Boolean)
   available: boolean;
-
-  @Field(() => [TransactionDto])
-  transactions: TransactionDto[]
 }

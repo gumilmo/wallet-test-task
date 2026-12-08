@@ -14,10 +14,25 @@ export class AccountRepository implements IAccountsRepository<AccountModel> {
 	  include: {
 		outcoming: {
 		  where: { status: { not: TransactionStatus.FAILED } },
-		  select: { amount: true, createdAt: true, status: true, transactionType: true} },
+		  select: { amount: true, createdAt: true, status: true, transactionType: true},
+		  orderBy: { createdAt: 'desc' }
+		},
 		incoming: {
 		  where: { status: { not: TransactionStatus.FAILED } },
-		  select: { amount: true, createdAt: true, status: true, transactionType: true} }
+		  select: { amount: true, createdAt: true, status: true, transactionType: true},
+		  orderBy: { createdAt: 'desc' }
+		}
+	  }
+	});
+
+	return result;
+  }
+
+  async getAccountById(accountId: number) {
+	const result = await this.prisma.account.findFirst({
+	  where: { id: accountId },
+	  include: {
+		user: { select: { id: true, name: true } }
 	  }
 	});
 

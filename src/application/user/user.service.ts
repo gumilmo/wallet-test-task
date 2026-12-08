@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { IUserService } from '../../contracts/interfaces/services/user-service.interface.js';
 import { PagedUserInfoDto, UserInfoDto } from '../../contracts/dto/user.dto.js';
 import { UsersRepository } from '../../domain/repositories/user.repository.js';
@@ -10,10 +10,8 @@ export class UserService implements IUserService {
   constructor(
 	private readonly repository: UsersRepository,
 	private readonly accountService: AccountService,
-	private readonly statisticsService: StatisticsService
+	private readonly statisticsService: StatisticsService,
   ) {}
-
-  private readonly logger = new Logger(UserService.name);
   
   async getUsers(): Promise<PagedUserInfoDto> {
 	const items = (await this.repository.getUsers()).map(e => ({ id: e.id, name: e.name}));
@@ -35,8 +33,7 @@ export class UserService implements IUserService {
 	  name: user.name,
 	  monthlyStats: statistics,
 	  accounts,
-	  available: true,
-	  transactions: []
+	  available: true
 	}
   }
 }

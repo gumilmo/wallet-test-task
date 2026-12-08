@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Inject } from '@nestjs/common';
 import { ITransactionService } from '../../contracts/interfaces/services/transaction-service.interface.js';
 import {
   TransactionInfoDto,
@@ -11,14 +11,16 @@ import { TransactionId } from '../../contracts/types.js';
 import { TransactionsRepository } from '../../domain/repositories/transactions.repository.js';
 import { TransactionType } from '../../domain/generated/prisma/enums.js';
 import { TransactionQueueRepository } from '../../domain/repositories/transaction-queue.repository.js';
+import { AccountService } from '../account/account.service.js';
 
 type TransactionEntity = Awaited<ReturnType<TransactionsRepository['getTransactionById']>>;
 
 @Injectable()
 export class TransactionsService implements ITransactionService {
   constructor(
+	private readonly accountService: AccountService,
 	private readonly repositroy: TransactionsRepository,
-	private readonly queueRepository: TransactionQueueRepository
+	private readonly queueRepository: TransactionQueueRepository,
   ) {}
   
   async getById(id: number): Promise<TransactionInfoDto | null> {
@@ -39,6 +41,9 @@ export class TransactionsService implements ITransactionService {
 	});
 
 	await this.queueRepository.insertToQueue(transaction.id);
+
+	const userId = await this.accountService.getUserIdByAccountId(data.userAccountId);
+	await this.accountService.removeFromCacheByUserId(userId!);
 	  
 	return transaction.id;
   }
@@ -52,6 +57,9 @@ export class TransactionsService implements ITransactionService {
 
 	await this.queueRepository.insertToQueue(transaction.id);
 
+	const userId = await this.accountService.getUserIdByAccountId(data.userAccountId);
+	await this.accountService.removeFromCacheByUserId(userId!);
+
 	return transaction.id;
   }
 
@@ -64,6 +72,11 @@ export class TransactionsService implements ITransactionService {
 	});
 
 	await this.queueRepository.insertToQueue(transaction.id);
+	
+	const firstUserId = await this.accountService.getUserIdByAccountId(data.fromAccountId);
+	const secondUserId = await this.accountService.getUserIdByAccountId(data.toAccountId);
+	await this.accountService.removeFromCacheByUserId(firstUserId);
+	await this.accountService.removeFromCacheByUserId(secondUserId);
 
 	return transaction.id;
   }

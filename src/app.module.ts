@@ -7,6 +7,9 @@ import { UserTransactionsModule } from "./api/user-transactions/user-transaction
 import { InternalModule } from './api/internal/internal.module.js';
 import { APP_FILTER } from "@nestjs/core";
 import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
+import { RedisModule } from "./infrastructure/redis/redis.module.js";
+import { ScheduleModule } from '@nestjs/schedule';
+import { DateTimeResolver } from 'graphql-scalars';
 
 @Module({
   imports: [
@@ -15,11 +18,13 @@ import { LoggingExceptionFilter } from "./common/utils/exception-filter.js";
       autoSchemaFile: true,
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault()],
-	  path: '/api/graphql'
+	  path: '/api/graphql',
     }),
+	ScheduleModule.forRoot(),
     PrismaModule,
+	RedisModule,
 	UserTransactionsModule,
-	InternalModule
+	InternalModule,
   ],
   providers: [
 	//{ provide: APP_FILTER, useClass: LoggingExceptionFilter }
