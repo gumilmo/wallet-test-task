@@ -130,7 +130,7 @@ export class TransactionsService implements ITransactionService {
   private mapEntityToDto(entity: TransactionEntity): TransactionInfoDto {
     return {
       id: entity!.id,
-      amount: entity!.amount.toNumber(),
+      amount: Number(entity!.amount.toFixed(2)),
       accountFromId: entity!.accountFromId,
       accountToId: entity!.accountToId,
       status: entity!.status as TransactionStatus,

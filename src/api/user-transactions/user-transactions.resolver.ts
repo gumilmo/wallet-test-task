@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver } from "@nestjs/graphql";
+import { Args, Float, Mutation, Parent, Query, ResolveField, Resolver } from "@nestjs/graphql";
 import {
   GetUserInfoDto,
   PagedUserInfoDto,
@@ -18,6 +18,7 @@ import { GetTransactionQuery } from "../../application/modules/transactions/quer
 import { CreateDepositTransactionCommand } from "../../application/modules/transactions/commands/create-deposit/create-deposit.command.js";
 import { CreateChargeTransactionCommand } from "../../application/modules/transactions/commands/create-charge/create-charge.command.js";
 import { CreateSendTransactionCommand } from "../../application/modules/transactions/commands/create-send/create-send.command.js";
+import { AccountDto } from "../../application/dto/account.dto.js";
 
 // TODO в идеале декомпозировать. Для прототипа норм
 @Resolver()

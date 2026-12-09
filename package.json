@@ -11,12 +11,12 @@
     "format": "prettier --write \"src/**/*.ts\" ./config/prisma.config.ts -c ./config/.prettierrc",
     "lint": "eslint --fix -c ./config/eslint.config.mjs",
     "build": "nest build",
-    "start:dev": "dotenv -e .env.dev -- nest start --watch",
-    "start:debug": "dotenv -e .env.dev -- nest start --debug --watch",
+    "start:dev": "dotenv run -f .env.dev -- nest start --watch",
+    "start:debug": "dotenv run -f .env.dev -- nest start --debug --watch",
     "start:prod": "node dist/main",
     "prisma:generate": "prisma generate --config ./config/prisma.config.ts",
-    "migrations:create": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts --create-only --name ${npm_config_name} && prisma generate",
-    "migrations:run:dev": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts"
+    "migrations:create": "dotenv run -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts --create-only --name ${npm_config_name} && prisma generate",
+    "migrations:run:dev": "dotenv run -f .env.dev -- prisma migrate dev --config ./config/prisma.config.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",

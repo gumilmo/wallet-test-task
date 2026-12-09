@@ -32,8 +32,8 @@ export class AccountService implements IAccountService {
         currency: a.currency,
         incomingTransaction: a.incoming,
         outcomingTransaction: a.outcoming,
-        outcominAmount: a.outcoming.map((x) => x.amount.toNumber()),
-        incomingAmount: a.incoming.map((x) => x.amount.toNumber()),
+        outcominAmount: a.outcoming.map((x) => Number(x.amount.toFixed(2))),
+        incomingAmount: a.incoming.map((x) => Number(x.amount.toFixed(2))),
       }))
       .map((x) => ({
         id: x.id,
@@ -44,7 +44,7 @@ export class AccountService implements IAccountService {
           x.outcominAmount.reduce((a, c) => a + c, 0),
         transactions: [
           ...x.incomingTransaction.map((t) => ({
-            amount: t.amount.toNumber(),
+            amount: Number(t.amount.toFixed(2)),
             createdAt: new Date(t.createdAt),
           })),
           ...x.outcomingTransaction.map((t) => ({

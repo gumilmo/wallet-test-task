@@ -4,6 +4,7 @@ import { UserModule } from "../../application/modules/user/user.module.js";
 import { TransactionsModule } from "../../application/modules/transactions/transactions.module.js";
 import { APP_GUARD } from "@nestjs/core";
 import { GqlThrottlerGuard } from "../../common/utils/gql-throttler.guard.js";
+import { AccountResolver } from "../../application/dto/account.dto.js";
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { GqlThrottlerGuard } from "../../common/utils/gql-throttler.guard.js";
 	TransactionsModule
   ],
   providers: [
+	AccountResolver,
     UserTransactionsResolver,
     {
       provide: APP_GUARD,
