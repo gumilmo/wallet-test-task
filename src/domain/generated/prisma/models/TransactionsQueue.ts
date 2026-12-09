@@ -40,6 +40,7 @@ export type TransactionsQueueMinAggregateOutputType = {
   id: number | null
   transactionId: number | null
   createdAt: Date | null
+  processedBy: string | null
   status: $Enums.TransactionQueueStatus | null
   errorMessage: string | null
 }
@@ -48,6 +49,7 @@ export type TransactionsQueueMaxAggregateOutputType = {
   id: number | null
   transactionId: number | null
   createdAt: Date | null
+  processedBy: string | null
   status: $Enums.TransactionQueueStatus | null
   errorMessage: string | null
 }
@@ -56,6 +58,7 @@ export type TransactionsQueueCountAggregateOutputType = {
   id: number
   transactionId: number
   createdAt: number
+  processedBy: number
   status: number
   errorMessage: number
   _all: number
@@ -76,6 +79,7 @@ export type TransactionsQueueMinAggregateInputType = {
   id?: true
   transactionId?: true
   createdAt?: true
+  processedBy?: true
   status?: true
   errorMessage?: true
 }
@@ -84,6 +88,7 @@ export type TransactionsQueueMaxAggregateInputType = {
   id?: true
   transactionId?: true
   createdAt?: true
+  processedBy?: true
   status?: true
   errorMessage?: true
 }
@@ -92,6 +97,7 @@ export type TransactionsQueueCountAggregateInputType = {
   id?: true
   transactionId?: true
   createdAt?: true
+  processedBy?: true
   status?: true
   errorMessage?: true
   _all?: true
@@ -187,6 +193,7 @@ export type TransactionsQueueGroupByOutputType = {
   id: number
   transactionId: number
   createdAt: Date
+  processedBy: string | null
   status: $Enums.TransactionQueueStatus
   errorMessage: string | null
   _count: TransactionsQueueCountAggregateOutputType | null
@@ -218,6 +225,7 @@ export type TransactionsQueueWhereInput = {
   id?: Prisma.IntFilter<"TransactionsQueue"> | number
   transactionId?: Prisma.IntFilter<"TransactionsQueue"> | number
   createdAt?: Prisma.DateTimeFilter<"TransactionsQueue"> | Date | string
+  processedBy?: Prisma.StringNullableFilter<"TransactionsQueue"> | string | null
   status?: Prisma.EnumTransactionQueueStatusFilter<"TransactionsQueue"> | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.StringNullableFilter<"TransactionsQueue"> | string | null
 }
@@ -226,6 +234,7 @@ export type TransactionsQueueOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  processedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
 }
@@ -237,6 +246,7 @@ export type TransactionsQueueWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TransactionsQueueWhereInput | Prisma.TransactionsQueueWhereInput[]
   transactionId?: Prisma.IntFilter<"TransactionsQueue"> | number
   createdAt?: Prisma.DateTimeFilter<"TransactionsQueue"> | Date | string
+  processedBy?: Prisma.StringNullableFilter<"TransactionsQueue"> | string | null
   status?: Prisma.EnumTransactionQueueStatusFilter<"TransactionsQueue"> | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.StringNullableFilter<"TransactionsQueue"> | string | null
 }, "id">
@@ -245,6 +255,7 @@ export type TransactionsQueueOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  processedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TransactionsQueueCountOrderByAggregateInput
@@ -261,6 +272,7 @@ export type TransactionsQueueScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"TransactionsQueue"> | number
   transactionId?: Prisma.IntWithAggregatesFilter<"TransactionsQueue"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TransactionsQueue"> | Date | string
+  processedBy?: Prisma.StringNullableWithAggregatesFilter<"TransactionsQueue"> | string | null
   status?: Prisma.EnumTransactionQueueStatusWithAggregatesFilter<"TransactionsQueue"> | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.StringNullableWithAggregatesFilter<"TransactionsQueue"> | string | null
 }
@@ -268,6 +280,7 @@ export type TransactionsQueueScalarWhereWithAggregatesInput = {
 export type TransactionsQueueCreateInput = {
   transactionId: number
   createdAt: Date | string
+  processedBy?: string | null
   status?: $Enums.TransactionQueueStatus
   errorMessage?: string | null
 }
@@ -276,6 +289,7 @@ export type TransactionsQueueUncheckedCreateInput = {
   id?: number
   transactionId: number
   createdAt: Date | string
+  processedBy?: string | null
   status?: $Enums.TransactionQueueStatus
   errorMessage?: string | null
 }
@@ -283,6 +297,7 @@ export type TransactionsQueueUncheckedCreateInput = {
 export type TransactionsQueueUpdateInput = {
   transactionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTransactionQueueStatusFieldUpdateOperationsInput | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -291,6 +306,7 @@ export type TransactionsQueueUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   transactionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTransactionQueueStatusFieldUpdateOperationsInput | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -299,6 +315,7 @@ export type TransactionsQueueCreateManyInput = {
   id?: number
   transactionId: number
   createdAt: Date | string
+  processedBy?: string | null
   status?: $Enums.TransactionQueueStatus
   errorMessage?: string | null
 }
@@ -306,6 +323,7 @@ export type TransactionsQueueCreateManyInput = {
 export type TransactionsQueueUpdateManyMutationInput = {
   transactionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTransactionQueueStatusFieldUpdateOperationsInput | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -314,6 +332,7 @@ export type TransactionsQueueUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   transactionId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  processedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumTransactionQueueStatusFieldUpdateOperationsInput | $Enums.TransactionQueueStatus
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
@@ -322,6 +341,7 @@ export type TransactionsQueueCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  processedBy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
 }
@@ -335,6 +355,7 @@ export type TransactionsQueueMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  processedBy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
 }
@@ -343,6 +364,7 @@ export type TransactionsQueueMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   transactionId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  processedBy?: Prisma.SortOrder
   status?: Prisma.SortOrder
   errorMessage?: Prisma.SortOrder
 }
@@ -352,12 +374,12 @@ export type TransactionsQueueSumOrderByAggregateInput = {
   transactionId?: Prisma.SortOrder
 }
 
-export type EnumTransactionQueueStatusFieldUpdateOperationsInput = {
-  set?: $Enums.TransactionQueueStatus
-}
-
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type EnumTransactionQueueStatusFieldUpdateOperationsInput = {
+  set?: $Enums.TransactionQueueStatus
 }
 
 
@@ -366,6 +388,7 @@ export type TransactionsQueueSelect<ExtArgs extends runtime.Types.Extensions.Int
   id?: boolean
   transactionId?: boolean
   createdAt?: boolean
+  processedBy?: boolean
   status?: boolean
   errorMessage?: boolean
 }, ExtArgs["result"]["transactionsQueue"]>
@@ -374,6 +397,7 @@ export type TransactionsQueueSelectCreateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   transactionId?: boolean
   createdAt?: boolean
+  processedBy?: boolean
   status?: boolean
   errorMessage?: boolean
 }, ExtArgs["result"]["transactionsQueue"]>
@@ -382,6 +406,7 @@ export type TransactionsQueueSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   transactionId?: boolean
   createdAt?: boolean
+  processedBy?: boolean
   status?: boolean
   errorMessage?: boolean
 }, ExtArgs["result"]["transactionsQueue"]>
@@ -390,11 +415,12 @@ export type TransactionsQueueSelectScalar = {
   id?: boolean
   transactionId?: boolean
   createdAt?: boolean
+  processedBy?: boolean
   status?: boolean
   errorMessage?: boolean
 }
 
-export type TransactionsQueueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "transactionId" | "createdAt" | "status" | "errorMessage", ExtArgs["result"]["transactionsQueue"]>
+export type TransactionsQueueOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "transactionId" | "createdAt" | "processedBy" | "status" | "errorMessage", ExtArgs["result"]["transactionsQueue"]>
 
 export type $TransactionsQueuePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TransactionsQueue"
@@ -403,6 +429,7 @@ export type $TransactionsQueuePayload<ExtArgs extends runtime.Types.Extensions.I
     id: number
     transactionId: number
     createdAt: Date
+    processedBy: string | null
     status: $Enums.TransactionQueueStatus
     errorMessage: string | null
   }, ExtArgs["result"]["transactionsQueue"]>
@@ -831,6 +858,7 @@ export interface TransactionsQueueFieldRefs {
   readonly id: Prisma.FieldRef<"TransactionsQueue", 'Int'>
   readonly transactionId: Prisma.FieldRef<"TransactionsQueue", 'Int'>
   readonly createdAt: Prisma.FieldRef<"TransactionsQueue", 'DateTime'>
+  readonly processedBy: Prisma.FieldRef<"TransactionsQueue", 'String'>
   readonly status: Prisma.FieldRef<"TransactionsQueue", 'TransactionQueueStatus'>
   readonly errorMessage: Prisma.FieldRef<"TransactionsQueue", 'String'>
 }

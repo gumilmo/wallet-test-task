@@ -119,6 +119,7 @@ export const TransactionsQueueScalarFieldEnum = {
   id: 'id',
   transactionId: 'transactionId',
   createdAt: 'createdAt',
+  processedBy: 'processedBy',
   status: 'status',
   errorMessage: 'errorMessage'
 } as const

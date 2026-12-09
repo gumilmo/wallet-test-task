@@ -2,7 +2,6 @@ import { Processor, WorkerHost } from "@nestjs/bullmq";
 import { Job } from "bullmq";
 import { Injectable, Logger } from "@nestjs/common";
 import { EventEmitter2 } from "@nestjs/event-emitter";
-import { TransactionsRepository } from "../../../../infrastructure/repositories/transactions.repository.js";
 import { TransactionQueueRepository } from "../../../../infrastructure/repositories/transaction-queue.repository.js";
 
 @Processor("transactions", {
@@ -52,10 +51,7 @@ export class TransactionsQueueHandler extends WorkerHost {
         `Error occured while trying to process transaction queue ${queueItemId}. ${err.message} ${err.stack}`,
       );
 
-      await this.transactionsQueueRepository.setQueueItemFailed(
-        queueItemId,
-        err.message,
-      );
+      await this.transactionsQueueRepository.setQueueItemFailed(queueItemId, err.message);
     }
   }
 }

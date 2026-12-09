@@ -217,13 +217,6 @@ export type EnumTransactionTypeNullableWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumTransactionTypeNullableFilter<$PrismaModel>
 }
 
-export type EnumTransactionQueueStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel> | $Enums.TransactionQueueStatus
-}
-
 export type StringNullableFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
@@ -239,14 +232,11 @@ export type StringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
-export type EnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel = never> = {
+export type EnumTransactionQueueStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
   in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionQueueStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
+  not?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel> | $Enums.TransactionQueueStatus
 }
 
 export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -265,6 +255,16 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type EnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionQueueStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
 }
 
 export type NestedIntFilter<$PrismaModel = never> = {
@@ -485,13 +485,6 @@ export type NestedEnumTransactionTypeNullableWithAggregatesFilter<$PrismaModel =
   _max?: Prisma.NestedEnumTransactionTypeNullableFilter<$PrismaModel>
 }
 
-export type NestedEnumTransactionQueueStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel> | $Enums.TransactionQueueStatus
-}
-
 export type NestedStringNullableFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
@@ -506,14 +499,11 @@ export type NestedStringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
-export type NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel = never> = {
+export type NestedEnumTransactionQueueStatusFilter<$PrismaModel = never> = {
   equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
   in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
   notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionQueueStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
+  not?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel> | $Enums.TransactionQueueStatus
 }
 
 export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -531,6 +521,16 @@ export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TransactionQueueStatus | Prisma.EnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TransactionQueueStatus[] | Prisma.ListEnumTransactionQueueStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTransactionQueueStatusWithAggregatesFilter<$PrismaModel> | $Enums.TransactionQueueStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTransactionQueueStatusFilter<$PrismaModel>
 }
 
 

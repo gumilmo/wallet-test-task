@@ -16,9 +16,7 @@
     "start:prod": "node dist/main",
     "prisma:generate": "prisma generate --config ./config/prisma.config.ts",
     "migrations:create": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts --create-only --name ${npm_config_name} && prisma generate",
-    "migrations:run:dev": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts",
-    "migrations:run:prod": "prisma migrate prod --config ./config/prisma.config.ts",
-    "migrations:reset:dev": "dotenv -e .env.dev -- prisma migrate reset --config ./config/prisma.config.ts"
+    "migrations:run:dev": "dotenv -e .env.dev -- prisma migrate dev --config ./config/prisma.config.ts"
   },
   "dependencies": {
     "@apollo/server": "^5.5.3",

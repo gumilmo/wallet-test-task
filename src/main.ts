@@ -12,14 +12,12 @@ async function bootstrap() {
         new winston.transports.Console({
           format:
             process.env.NODE_ENV !== "prod"
-              ? winstonUtils.format.nestLike("Wallet", {
+              ? winstonUtils.format.nestLike("Wallet-"+process.env.REPLICA_NAME, {
                   colors: true,
                   processId: true,
                   appName: true,
                 })
               : winston.format.combine(
-                  winston.format.timestamp(),
-                  winston.format.ms(),
                   winston.format.errors({ stack: true }),
                   winston.format.json(),
                 ),

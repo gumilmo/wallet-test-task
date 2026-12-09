@@ -7,7 +7,7 @@ import { TransactionQueueRepository } from "../../../../infrastructure/repositor
 @Injectable()
 export class TransactionQueueWorker {
   private readonly logger = new Logger(TransactionQueueWorker.name);
-
+  
   constructor(
     @InjectQueue("transactions") private readonly queue: Queue,
     private readonly transactionsQueueRepository: TransactionQueueRepository,
@@ -18,8 +18,7 @@ export class TransactionQueueWorker {
     try {
       this.logger.log("Start getting transactions to process");
 
-      const transactionIds =
-        await this.transactionsQueueRepository.getTransactionsToProcess(50);
+      const transactionIds = await this.transactionsQueueRepository.getTransactionsToProcess(50);
 
       if (transactionIds.length <= 0) {
         this.logger.log("No transactions to process");
@@ -41,9 +40,7 @@ export class TransactionQueueWorker {
       );
 
       await this.queue.addBulk(jobs);
-      await this.transactionsQueueRepository.setQueueItemsProcess(
-        transactionIds,
-      );
+      await this.transactionsQueueRepository.setQueueItemsProcess(transactionIds);
 
       this.logger.log(
         `Queue items ${transactionIds} sucessfully going to queue`,
