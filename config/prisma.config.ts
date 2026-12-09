@@ -2,12 +2,15 @@ import 'dotenv/config';
 import { defineConfig } from 'prisma/config';
 import path from 'node:path';
 
-console.log(path.dirname('prisma/scheme.prisma'));
+const schemaPath = process.cwd() + '/src/infrastructure/prisma/schema.prisma';
+const migrationsPath = process.cwd() + '/src/infrastructure/prisma/migrations';
+
+console.log(migrationsPath);
 
 export default defineConfig({
-  schema: '../src/infrastructure/migrations/prisma/schema.prisma',
+  schema: schemaPath,
   migrations: {
-    path: '../src/infrastructure/migrations/prisma/migrations',
+    path: migrationsPath
   },
   datasource: {
     url: process.env.DATABASE_URL,

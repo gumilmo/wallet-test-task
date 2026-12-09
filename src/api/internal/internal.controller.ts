@@ -4,6 +4,7 @@ import { Controller, Get } from "@nestjs/common";
 export class InternalController {
   @Get("health")
   async health() {
-    return { ok: true, time: new Date() };
+    return { ok: true, time: new Date(), hostName: process.env.REPLICA_NAME };
   }
 }
+

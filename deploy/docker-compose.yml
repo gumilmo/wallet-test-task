@@ -1,6 +1,10 @@
 services:
   db:
-    image: postgres:19
+    image: postgres:19-alpine
+    container_name: wallet-postgres
+    restart: unless-stopped
+    ports:
+      - "15432:5432"
     environment:
       POSTGRES_PASSWORD: postgres
     volumes:
@@ -10,23 +14,109 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+    networks:
+      - wallet_network
 
-  app:
-    build: .
+  redis:
+    image: redis:7-alpine
+    container_name: wallet-redis
+    restart: unless-stopped
+    ports:
+      - "16379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - wallet_network
+
+  migrate:
+    container_name: wallet-migrations
+    restart: no
+    build:
+      context: ../
+      dockerfile: ./deploy/Dockerfile
+      target: builder
+    command: npx prisma migrate deploy --config ./config/prisma.config.ts
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - wallet_network
+
+  app1:
+    container_name: wallet-app1
+    restart: unless-stopped
+    expose:
+      - "3000"
+    build:
+      context: ../
+      dockerfile: ./deploy/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+      REDIS_URL: redis://redis:6379
+      REPLICA_NAME: wallet-app1
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/internal/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - wallet_network
+
+  app2:
+    container_name: wallet-app2
+    restart: unless-stopped
+    expose:
+      - "3000"
+    build:
+      context: ../
+      dockerfile: ./deploy/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+      REDIS_URL: redis://redis:6379
+      REPLICA_NAME: wallet-app2
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/internal/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - wallet_network
 
   nginx:
     image: nginx:alpine
+    container_name: walet-nginx
+    restart: unless-stopped
     volumes:
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ../config/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
       - "3000:80"
     depends_on:
-      - app
+      - app1
+      - app2
+    networks:
+      - wallet_network
 
 volumes:
   db-data:
+  redis-data:
+
+networks:
+  wallet_network:
+    driver: bridge
