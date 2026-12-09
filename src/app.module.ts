@@ -10,6 +10,8 @@ import { ScheduleModule } from "@nestjs/schedule";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { BullModule } from "@nestjs/bullmq";
 import { EventEmitterModule } from "@nestjs/event-emitter";
+import { CqrsModule } from '@nestjs/cqrs';
+
 
 @Module({
   imports: [
@@ -45,6 +47,8 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
     }),
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
+	CqrsModule.forRoot(),
+	
     PrismaModule,
     RedisModule,
     UserTransactionsModule,

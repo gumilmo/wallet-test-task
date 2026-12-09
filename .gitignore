@@ -1,6 +1,5 @@
 /dist
 /node_modules
-/src/domain/generated
 *.tsbuildinfo
 .env
 .env.prod

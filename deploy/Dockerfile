@@ -24,6 +24,8 @@ FROM node:alpine AS runner
 
 WORKDIR /wallet
 
+RUN apk add --no-cache make
+
 COPY --from=builder /wallet/node_modules ./node_modules
 COPY --from=builder /wallet/dist ./dist/
 

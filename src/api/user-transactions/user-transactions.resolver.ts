@@ -10,28 +10,35 @@ import {
   CreateSendTransactionDto,
   TransactionInfoDto,
 } from "../../application/dto/transactions.dto.js";
-import { TransactionsService } from "../../application/modules/transactions/transactions.service.js";
-import { UserService } from "../../application/modules/user/user.service.js";
 import { Throttle } from "@nestjs/throttler";
+import { CommandBus, QueryBus } from "@nestjs/cqrs";
+import { GetUsersQuery } from "../../application/modules/user/queries/get-users/get-users.query.js";
+import { GetUserQuery } from "../../application/modules/user/queries/get-user/get-user.query.js";
+import { GetTransactionQuery } from "../../application/modules/transactions/queries/get-transaction.query.js";
+import { CreateDepositTransactionCommand } from "../../application/modules/transactions/commands/create-deposit/create-deposit.command.js";
+import { CreateChargeTransactionCommand } from "../../application/modules/transactions/commands/create-charge/create-charge.command.js";
+import { CreateSendTransactionCommand } from "../../application/modules/transactions/commands/create-send/create-send.command.js";
 
+// TODO в идеале декомпозировать. Для прототипа норм
 @Resolver()
 export class UserTransactionsResolver {
   constructor(
-    private readonly userService: UserService,
-    private readonly transactionService: TransactionsService,
+	private readonly queryBus: QueryBus,
+	private readonly commandBus: CommandBus
   ) {}
 
+  @Throttle({ short: { limit: 2, ttl: 1000 } })
   @Query(() => PagedUserInfoDto)
   async users(): Promise<PagedUserInfoDto> {
-    return await this.userService.getUsers();
+    return await this.queryBus.execute(new GetUsersQuery());
   }
 
-  @Throttle({ short: { limit: 2, ttl: 1000 } })
+  @Throttle({ short: { limit: 3, ttl: 1000 } })
   @Query(() => UserInfoDto)
   async user(
     @Args("filter") filter: GetUserInfoDto,
   ): Promise<UserInfoDto | null> {
-    return await this.userService.getUserByName(filter.name);
+    return await this.queryBus.execute(new GetUserQuery(filter.name));
   }
 
   @Throttle({ short: { limit: 2, ttl: 1000 } })
@@ -39,7 +46,7 @@ export class UserTransactionsResolver {
   async transaction(
     @Args("id") id: number,
   ): Promise<TransactionInfoDto | null> {
-    return await this.transactionService.getById(id);
+    return await this.queryBus.execute(new GetTransactionQuery(id));
   }
 
   @Throttle({ short: { limit: 2, ttl: 1000 } })
@@ -47,10 +54,7 @@ export class UserTransactionsResolver {
   async deposit(
     @Args("createDeposit") createDeposit: CreateDepositTransactionDto,
   ) {
-    const transactionId =
-      await this.transactionService.createDepositTransaction(createDeposit);
-
-    return await this.transactionService.getById(transactionId);
+	return await this.commandBus.execute(new CreateDepositTransactionCommand(createDeposit));
   }
 
   @Throttle({ short: { limit: 2, ttl: 1000 } })
@@ -58,18 +62,12 @@ export class UserTransactionsResolver {
   async charge(
     @Args("createCharge") createCharage: CreateChargeTransactionDto,
   ) {
-    const transactionId =
-      await this.transactionService.createChargeTransaction(createCharage);
-
-    return await this.transactionService.getById(transactionId);
+	return await this.commandBus.execute(new CreateChargeTransactionCommand(createCharage));
   }
 
   @Throttle({ short: { limit: 2, ttl: 1000 } })
   @Mutation(() => TransactionInfoDto)
   async send(@Args("createSend") createSend: CreateSendTransactionDto) {
-    const transactionId =
-      await this.transactionService.createSendTransaction(createSend);
-
-    return await this.transactionService.getById(transactionId);
+	return await this.commandBus.execute(new CreateSendTransactionCommand(createSend));
   }
 }

@@ -15,3 +15,23 @@ Before submitting, answer every `<!-- OWNER: ... -->` block in
 make up     # docker compose up (database + app replicas behind nginx)
 make down   # stop and remove containers and volumes
 ```
+
+
+# Wallet
+
+A brief description of what this project does and who it's for
+
+
+## Deployment
+
+To deploy this project run
+
+```bash
+  docker compose -f ./deploy/docker-compose.yml up -d --build
+```
+
+
+# Wallet
+
+A brief description of what this project does and who it's for
+
