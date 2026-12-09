@@ -8,12 +8,13 @@ import {
   ITransactionQueueRepository,
 } from "../../domain/repositories/transactions-queue-repository.interface.js";
 import { TransactionsQueueModel } from "../../domain/generated/prisma/models.js";
+import { getReplicaName } from "../../common/helpers/replica-name.js";
 
 @Injectable()
 export class TransactionQueueRepository implements ITransactionQueueRepository<TransactionsQueueModel> {
   //TODO так делать не правильно, как минимум потому что в рамках одной реплики
   // могут быть несколько воркеров. Вынести по нормальному в configservice или добавить через контракт репозитория
-  private readonly serviceName = process.env.REPLICA_NAME!;
+  private readonly serviceName = getReplicaName;
 
   constructor(private readonly prisma: PrismaService) {}
 

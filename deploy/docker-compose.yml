@@ -50,7 +50,7 @@ services:
       - wallet_network
 
   app1:
-    container_name: wallet-app1
+    #container_name: wallet-app1
     restart: unless-stopped
     expose:
       - "3917"
@@ -60,7 +60,7 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
       REDIS_URL: redis://redis:6379
-      REPLICA_NAME: wallet-app1
+      PORT: 3917
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://localhost:3917/internal/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 17s
@@ -71,33 +71,39 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     networks:
       - wallet_network
+    deploy:
+      replicas: 2
 
-  app2:
-    container_name: wallet-app2
-    restart: unless-stopped
-    expose:
-      - "3917"
-    build:
-      context: ../
-      dockerfile: ./deploy/Dockerfile
-    environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
-      REDIS_URL: redis://redis:6379
-      REPLICA_NAME: wallet-app2
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://localhost:3917/internal/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
-      interval: 17s
-      timeout: 5s
-      retries: 5
-    depends_on:
-      db:
-        condition: service_healthy
-      redis:
-        condition: service_healthy
-    networks:
-      - wallet_network
+  # app2:
+  #   container_name: wallet-app2
+  #   restart: unless-stopped
+  #   expose:
+  #     - "3917"
+  #   build:
+  #     context: ../
+  #     dockerfile: ./deploy/Dockerfile
+  #   environment:
+  #     DATABASE_URL: postgresql://postgres:postgres@db:5432/postgres
+  #     REDIS_URL: redis://redis:6379
+  #     REPLICA_NAME: wallet-app2
+  #   healthcheck:
+  #     test: ["CMD", "node", "-e", "fetch('http://localhost:3917/internal/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+  #     interval: 17s
+  #     timeout: 5s
+  #     retries: 5
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #     migrate:
+  #       condition: service_completed_successfully
+  #   networks:
+  #     - wallet_network
 
   nginx:
     image: nginx:alpine
@@ -109,7 +115,7 @@ services:
       - "3917:80"
     depends_on:
       - app1
-      - app2
+      #- app2
     networks:
       - wallet_network
 

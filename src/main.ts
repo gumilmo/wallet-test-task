@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module.js";
 import { WinstonModule, utilities as winstonUtils } from "nest-winston";
 import winston from "winston";
+import { getReplicaName } from "./common/helpers/replica-name.js";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -12,7 +13,7 @@ async function bootstrap() {
         new winston.transports.Console({
           format:
             process.env.NODE_ENV !== "prod"
-              ? winstonUtils.format.nestLike("Wallet-"+process.env.REPLICA_NAME, {
+              ? winstonUtils.format.nestLike("Wallet-"+getReplicaName, {
                   colors: true,
                   processId: true,
                   appName: true,
@@ -26,7 +27,7 @@ async function bootstrap() {
     }),
   });
 
-  await app.listen(process.env.PORT ?? 3917);
+  await app.listen(process.env.PORT ?? 3917, '0.0.0.0');
 }
 
 await bootstrap();
