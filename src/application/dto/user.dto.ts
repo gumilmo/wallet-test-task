@@ -31,10 +31,10 @@ export class UserInfoDto extends BaseItemDto<number> {
   declare name: string;
 
   @Field(() => [AccountDto])
-  accounts: AccountDto[];
+  accounts?: AccountDto[];
 
   @Field(() => [StatisticsDto])
-  monthlyStats: StatisticsDto[];
+  monthlyStats?: StatisticsDto[];
 
   @Field(() => Boolean)
   available: boolean;

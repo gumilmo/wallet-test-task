@@ -17,11 +17,8 @@ export class AccountService implements IAccountService {
 
     if (cachedResult)
       return cachedResult.map((d) => ({
-        ...d,
-        transactions: d.transactions.map((t) => ({
-          ...t,
-          createdAt: new Date(t.createdAt),
-        })),
+		...d,
+        transactions: d.transactions.map((t) => ({...t, createdAt: new Date(t.createdAt) })),
       }));
 
     // TODO тяжелая трансформация. Сделать через запрос, возможно, на собесе если дойдет

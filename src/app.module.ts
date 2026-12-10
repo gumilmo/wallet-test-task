@@ -3,14 +3,16 @@ import { ApolloDriver, ApolloDriverConfig } from "@nestjs/apollo";
 import { GraphQLModule } from "@nestjs/graphql";
 import { PrismaModule } from "./infrastructure/prisma/prisma.module.js";
 import { Module } from "@nestjs/common";
-import { UserTransactionsModule } from "./api/user-transactions/user-transactions.module.js";
-import { InternalModule } from "./api/internal/internal.module.js";
 import { RedisModule } from "./infrastructure/redis/redis.module.js";
 import { ScheduleModule } from "@nestjs/schedule";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { BullModule } from "@nestjs/bullmq";
 import { EventEmitterModule } from "@nestjs/event-emitter";
 import { CqrsModule } from '@nestjs/cqrs';
+import { RestModule } from "./api/rest/rest.module.js";
+import { GqlModule } from "./api/gql/gql.module.js";
+import { UserTransactionsResolver } from "./api/user-transactions/user-transactions.resolver.js";
+import { UserResolverModule } from "./api/gql/user-resolver/user-resolver.module.js";
 
 
 @Module({
@@ -51,8 +53,11 @@ import { CqrsModule } from '@nestjs/cqrs';
 	
     PrismaModule,
     RedisModule,
-    UserTransactionsModule,
-    InternalModule,
+
+	//UserTransactionsResolver,
+	//UserResolverModule,
+	GqlModule,
+    RestModule,
   ],
   providers: [],
 })

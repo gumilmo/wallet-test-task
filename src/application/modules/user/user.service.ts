@@ -7,11 +7,7 @@ import { UsersRepository } from "../../../infrastructure/repositories/user.repos
 
 @Injectable()
 export class UserService implements IUserService {
-  constructor(
-    private readonly repository: UsersRepository,
-    private readonly accountService: AccountService,
-    private readonly statisticsService: StatisticsService,
-  ) {}
+  constructor(private readonly repository: UsersRepository) {}
 
   async getUsers(): Promise<PagedUserInfoDto> {
     const items = (await this.repository.getUsers()).map((e) => ({
@@ -28,16 +24,14 @@ export class UserService implements IUserService {
 
     if (user === null) return null;
 
-    const accounts = await this.accountService.getAccountsByUserId(user.id);
-    const statistics = await this.statisticsService.getStatisticsByUserId(
-      user.id,
-    );
+    //const accounts = await this.accountService.getAccountsByUserId(user.id);
+    //const statistics = await this.statisticsService.getStatisticsByUserId(user.id,);
 
     return {
       id: user.id,
       name: user.name,
-      monthlyStats: statistics,
-      accounts,
+      //monthlyStats: statistics,
+      //accounts,
       available: true,
     };
   }

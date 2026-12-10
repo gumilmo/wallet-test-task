@@ -40,9 +40,7 @@ export class TransactionsService implements ITransactionService {
     return result;
   }
 
-  async createDepositTransaction(
-    data: CreateDepositTransactionDto,
-  ): Promise<TransactionId> {
+  async createDepositTransaction(data: CreateDepositTransactionDto): Promise<TransactionId> {
     const transaction = await this.repositroy.insertTransaction({
       amount: data.amount,
       accountToId: data.userAccountId,
@@ -51,17 +49,13 @@ export class TransactionsService implements ITransactionService {
 
     await this.queueRepository.insertToQueue(transaction.id);
 
-    const userId = await this.accountService.getUserIdByAccountId(
-      data.userAccountId,
-    );
+    const userId = await this.accountService.getUserIdByAccountId(data.userAccountId);
     await this.accountService.removeFromCacheByUserId(userId!);
 
     return transaction.id;
   }
 
-  async createChargeTransaction(
-    data: CreateChargeTransactionDto,
-  ): Promise<TransactionId> {
+  async createChargeTransaction(data: CreateChargeTransactionDto): Promise<TransactionId> {
     const transaction = await this.repositroy.insertTransaction({
       amount: data.amount,
       accountFromId: data.userAccountId,
@@ -78,9 +72,7 @@ export class TransactionsService implements ITransactionService {
     return transaction.id;
   }
 
-  async createSendTransaction(
-    data: CreateSendTransactionDto,
-  ): Promise<TransactionId> {
+  async createSendTransaction(data: CreateSendTransactionDto): Promise<TransactionId> {
     const transaction = await this.repositroy.insertTransaction({
       amount: data.amount,
       accountFromId: data.fromAccountId,
@@ -106,10 +98,11 @@ export class TransactionsService implements ITransactionService {
   @OnEvent("complete-transactions")
   async completeTransaction(payload: { transactionId: number }): Promise<void> {
     try {
-      await this.repositroy.setStatus(
-        payload.transactionId,
-        TransactionDbStatus.COMPLETED,
-      );
+      await this.repositroy.setStatus(payload.transactionId,TransactionDbStatus.COMPLETED);
+
+	  // Всю реальную бизнес логику по работе с транзакцией пишем здесь
+	  // взаимодействие с микросервисами и т.д.
+	  // для эмуляции просто вывожу сообщение в логгер
 
       this.logger.log(
         `Transaction ${payload.transactionId} successfully complele`,

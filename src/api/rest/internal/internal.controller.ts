@@ -1,5 +1,5 @@
 import { Controller, Get } from "@nestjs/common";
-import { getReplicaName } from "../../common/helpers/replica-name.js";
+import { getReplicaName } from "../../../common/helpers/replica-name.js";
 
 @Controller("internal")
 export class InternalController {
