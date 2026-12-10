@@ -11,9 +11,6 @@ import { EventEmitterModule } from "@nestjs/event-emitter";
 import { CqrsModule } from '@nestjs/cqrs';
 import { RestModule } from "./api/rest/rest.module.js";
 import { GqlModule } from "./api/gql/gql.module.js";
-import { UserTransactionsResolver } from "./api/user-transactions/user-transactions.resolver.js";
-import { UserResolverModule } from "./api/gql/user-resolver/user-resolver.module.js";
-
 
 @Module({
   imports: [
