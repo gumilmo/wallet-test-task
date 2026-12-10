@@ -5,21 +5,21 @@
 
 ```graphql
 query {
-	user(name: "Alice") {
-		name
-		accounts {
-			currency
-			balance
-			available
-			transactions { amount createdAt }
-		}
-		monthlyStats {
-			month
-			income
-			expense
-			count
-		}
-	}
+  user(name: "Alice") {
+    name
+    accounts {
+      currency
+      balance
+      available
+      transactions { amount createdAt }
+    }
+    monthlyStats {
+      month
+      income
+      expense
+      count
+    }
+  }
 }
 ```
 Реализуйте для GraphQL API мутации на:
