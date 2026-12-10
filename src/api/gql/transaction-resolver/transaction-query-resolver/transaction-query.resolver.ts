@@ -8,7 +8,7 @@ import { GetTransactionQuery } from "../../../../application/modules/transaction
 export class TransactionQueryResolver {
   constructor(private readonly queryBus: QueryBus) {}
 
-  @Throttle({ short: { limit: 3, ttl: 1000 } })
+  @Throttle({ short: { limit: 5, ttl: 1000 } })
   @Query(() => TransactionInfoDto)
   async transaction(@Args("id") id: number): Promise<TransactionInfoDto | null> {
     return await this.queryBus.execute(new GetTransactionQuery(id));

@@ -13,13 +13,13 @@ import { GetMonthStatisticsQuery } from "../../../application/modules/statistics
 export class UserResolver {
   constructor(private readonly queryBus: QueryBus) {}
 
-  @Throttle({ short: { limit: 2, ttl: 1000 } })
+  @Throttle({ short: { limit: 5, ttl: 1000 } })
   @Query(() => PagedUserInfoDto)
   async users(): Promise<PagedUserInfoDto> {
     return await this.queryBus.execute(new GetUsersQuery());
   }
 
-  @Throttle({ short: { limit: 3, ttl: 1000 } })
+  @Throttle({ short: { limit: 5, ttl: 1000 } })
   @Query(() => UserInfoDto)
   async user(@Args("filter") filter: GetUserInfoDto): Promise<UserInfoDto | null> {
 	return await this.queryBus.execute(new GetUserQuery(filter.name));
