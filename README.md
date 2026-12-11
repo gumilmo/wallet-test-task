@@ -571,6 +571,7 @@ query {
   }
 }
 ```
+
 ## Deployment
 
 To deploy this project run
@@ -579,7 +580,6 @@ To deploy this project run
   docker compose -f ./deploy/docker-compose.yml up -d --build
 ```
 
-
 ## Run local
 
 ```
@@ -587,9 +587,164 @@ npm i
 npm run migrations:run:dev
 npm run start:dev
 ```
+
 ## Overview
 
 ### ru
 Небольшая реализация проекта по работе с палтежами. DDD + CQRS + Outbox для создания, чтения, обработки транзакций. Дополнительная информация и обсуждение в [DECISIONS.md](DECISIONS.md)
 ### en
 Small implementation of transactions process service with DDD + CQRS + Outbox for creating, reading and processing transations. Additional info in [DECISIONS.md](DECISIONS.md)
+
+## API 
+ 
+### Rest
+
+Healthcheck method
+
+**GET** `/internal/health`
+
+**Response** 
+```
+{
+  "ok": boolean,
+  "time": String,
+  "hostName": string
+}
+```
+---
+### GraphQL
+
+#### Queries
+
+**Get user by name**
+```
+user (
+    filter: { name: String }
+  ) {
+  id,
+  name,
+  accounts { 
+    id, 
+    currency,
+    balance,
+    transactions { amount, createdAt }
+  },
+  monthlyStats {
+    month
+    income
+    expense
+    count
+  }
+}
+```
+Result:
+```
+"user": {
+  "id": Number,
+  "name": String,
+  "accounts": [
+    {
+      "id": Number,
+      "currency": String,
+      "balance": Number,
+      "transactions": [
+        {
+          "amount": Number,
+          "createdAt": String
+          }
+      ]
+    }
+  ],
+  "monthlyStats": [
+    {
+      "month": String,
+      "income": Number,
+      "expense": Number
+      "count": Number
+    }
+  ]
+}
+```
+
+**Get users list**
+```
+users { 
+  items { id, name }, 
+  totalCount
+},
+```
+Result:
+```
+"items": [
+  {
+    "id": Number,
+    "name": String
+  },
+]
+```
+**Get transaction by id**
+```
+  transaction (
+    id: Number
+  ) {
+    id,
+    amount,
+    accountFromId,
+    accountToId,
+    status,
+    createdAt,
+    transactionType,
+    children {
+      id,
+      amount,
+      accountFromId,
+      accountToId,
+      status,
+      createdAt,
+      transactionType
+    }
+  }
+```
+Result:
+```
+"transaction": {
+  "id": Number,
+  "amount": Number,
+  "accountFromId": Number,
+  "accountToId": Number,
+  "status": String,
+  "createdAt": String,
+  "transactionType": String,
+  "children": [
+    {
+      "id": Number,
+      "amount": Number,
+      "accountFromId": Number,
+      "accountToId": Number,
+      "status": String,
+      "createdAt": String,
+      "transactionType": String
+    },
+  ]
+}
+```
+
+#### Mutation
+
+**Deposit money to balance**
+
+```deposit(createDeposit: { amount: 300, userAccountId: 101 })```
+
+Result: ```Same as transaction query```
+
+**Charge money from balance**
+
+```charge(createCharge: { amount: 300, userAccountId: 101 })```
+
+Result: ```Same as transaction query```
+
+**Send money from one balance to another**
+
+```send(createSend: { amount: 300, fromAccountId: 101, toAccountId: 201 })```
+
+Result: ```Same as transaction query```
