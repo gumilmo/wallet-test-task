@@ -6,10 +6,10 @@ export class StatisticsDto {
   month: string;
 
   @Field()
-  income: number;
+  income: string;
 
   @Field()
-  expense: number;
+  expense: string;
 
   @Field()
   count: number;

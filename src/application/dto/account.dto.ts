@@ -20,13 +20,3 @@ export class AccountDto {
   @Field(() => [TransactionDto])
   transactions: TransactionDto[];
 }
-
-@Resolver(() => AccountDto)
-export class AccountResolver {
-
-  @ResolveField(() => Float)
-  balance(@Parent() account: AccountDto): number {
-    const num = Number(account.balance ?? 0);
-    return Math.round((num + Number.EPSILON) * 100) / 100;
-  }
-}

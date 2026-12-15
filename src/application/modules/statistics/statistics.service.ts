@@ -14,8 +14,8 @@ export class StatisticsService implements IStatisticsService {
     const result = (await this.repository.getStatisticsByUserId(userId)).map(
       (s) => ({
         count: s.total,
-        income: s.income.toNumber(),
-        expense: s.expense.toNumber(),
+        income: s.income.toFixed(2),
+        expense: s.expense.toFixed(2),
         month: s.monthBegin,
       }),
     );

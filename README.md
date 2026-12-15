@@ -50,115 +50,115 @@ query {
           "balance": 6473.01,
           "transactions": [
             {
-              "amount": 200,
+              "amount": "200.00",
               "createdAt": "2026-04-01T12:00:00.000Z"
             },
             {
-              "amount": 500,
+              "amount": "500.00",
               "createdAt": "2026-03-20T12:00:00.000Z"
             },
             {
-              "amount": 2500.1,
+              "amount": "2500.10",
               "createdAt": "2026-03-12T09:00:00.000Z"
             },
             {
-              "amount": 1000,
+              "amount": "1000.00",
               "createdAt": "2026-03-10T10:00:00.000Z"
             },
             {
-              "amount": 100,
+              "amount": "100.00",
               "createdAt": "2026-02-28T22:00:00.000Z"
             },
             {
-              "amount": 75.25,
+              "amount": "75.25",
               "createdAt": "2026-02-15T10:00:00.000Z"
             },
             {
-              "amount": 49.99,
+              "amount": "49.99",
               "createdAt": "2026-02-03T11:00:00.000Z"
             },
             {
-              "amount": 0.3,
+              "amount": "0.30",
               "createdAt": "2026-02-01T00:00:00.000Z"
             },
             {
-              "amount": 50,
+              "amount": "50.00",
               "createdAt": "2026-01-25T11:00:00.000Z"
             },
             {
-              "amount": 2500.1,
+              "amount": "2500.10",
               "createdAt": "2026-01-15T09:00:00.000Z"
             },
             {
-              "amount": 0.2,
+              "amount": "0.20",
               "createdAt": "2026-01-02T10:05:00.000Z"
             },
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-01-02T10:00:00.000Z"
             },
             {
-              "amount": 2500.1,
+              "amount": "2500.10",
               "createdAt": "2025-12-15T09:00:00.000Z"
             },
             {
-              "amount": 9.97,
+              "amount": "9.97",
               "createdAt": "2026-12-01T08:00:00.000Z"
             },
             {
-              "amount": 25,
+              "amount": "25.00",
               "createdAt": "2026-03-08T10:00:00.000Z"
             },
             {
-              "amount": 64.5,
+              "amount": "64.50",
               "createdAt": "2026-03-07T10:00:00.000Z"
             },
             {
-              "amount": 80,
+              "amount": "80.00",
               "createdAt": "2026-03-06T10:00:00.000Z"
             },
             {
-              "amount": 300,
+              "amount": "300.00",
               "createdAt": "2026-03-05T10:00:00.000Z"
             },
             {
-              "amount": 1100,
+              "amount": "1100.00",
               "createdAt": "2026-02-20T12:00:00.000Z"
             },
             {
-              "amount": 33.33,
+              "amount": "33.33",
               "createdAt": "2026-02-12T10:00:00.000Z"
             },
             {
-              "amount": 33.33,
+              "amount": "33.33",
               "createdAt": "2026-02-11T10:00:00.000Z"
             },
             {
-              "amount": 33.33,
+              "amount": "33.33",
               "createdAt": "2026-02-10T10:00:00.000Z"
             },
             {
-              "amount": 12.34,
+              "amount": "12.34",
               "createdAt": "2026-02-01T04:30:00.000Z"
             },
             {
-              "amount": 20,
+              "amount": "20.00",
               "createdAt": "2026-01-31T23:59:59.999Z"
             },
             {
-              "amount": 199.99,
+              "amount": "199.99",
               "createdAt": "2026-01-20T14:00:00.000Z"
             },
             {
-              "amount": 1000,
+              "amount": "1000.00",
               "createdAt": "2026-01-10T12:00:00.000Z"
             },
             {
-              "amount": 45.67,
+              "amount": "45.67",
               "createdAt": "2026-01-06T03:00:00.000Z"
             },
             {
-              "amount": 45.67,
+              "amount": "45.67",
               "createdAt": "2026-01-05T18:00:00.000Z"
             }
           ]
@@ -169,19 +169,19 @@ query {
           "balance": 301.23,
           "transactions": [
             {
-              "amount": 1.23,
+              "amount": "1.23",
               "createdAt": "2026-02-01T00:00:01.000Z"
             },
             {
-              "amount": 1000,
+              "amount": "1000.00",
               "createdAt": "2026-01-10T12:00:00.000Z"
             },
             {
-              "amount": 200,
+              "amount": "200.00",
               "createdAt": "2026-04-01T12:00:00.000Z"
             },
             {
-              "amount": 500,
+              "amount": "500.00",
               "createdAt": "2026-03-20T12:00:00.000Z"
             }
           ]
@@ -192,31 +192,31 @@ query {
           "balance": 972.62,
           "transactions": [
             {
-              "amount": 0.7,
+              "amount": "0.70",
               "createdAt": "2026-03-25T10:00:00.000Z"
             },
             {
-              "amount": 19.99,
+              "amount": "19.99",
               "createdAt": "2026-03-03T10:00:00.000Z"
             },
             {
-              "amount": 1012,
+              "amount": "1012.00",
               "createdAt": "2026-02-20T12:00:00.000Z"
             },
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-03-26T10:00:00.000Z"
             },
             {
-              "amount": 19.99,
+              "amount": "19.99",
               "createdAt": "2026-02-24T10:00:00.000Z"
             },
             {
-              "amount": 19.99,
+              "amount": "19.99",
               "createdAt": "2026-02-23T10:00:00.000Z"
             },
             {
-              "amount": 19.99,
+              "amount": "19.99",
               "createdAt": "2026-02-22T10:00:00.000Z"
             }
           ]
@@ -231,80 +231,80 @@ query {
       "monthlyStats": [
         {
           "month": "2026-12-01",
-          "income": 0,
-          "expense": 9.97,
+          "income": "0.00",
+          "expense": "9.97",
           "count": 1
         },
         {
           "month": "2026-04-01",
-          "income": 0,
-          "expense": 500,
+          "income": "0.00",
+          "expense": "200.00",
           "count": 1
         },
         {
           "month": "2026-04-01",
-          "income": 0,
-          "expense": 200,
+          "income": "0.00",
+          "expense": "500.00",
           "count": 1
         },
         {
           "month": "2026-04-01",
-          "income": 200,
-          "expense": 0,
+          "income": "200.00",
+          "expense": "0.00",
           "count": 1
         },
         {
           "month": "2026-03-01",
-          "income": 4000.1,
-          "expense": 494.5,
-          "count": 8
-        },
-        {
-          "month": "2026-03-01",
-          "income": 0,
-          "expense": 500,
+          "income": "0.00",
+          "expense": "500.00",
           "count": 1
         },
         {
           "month": "2026-03-01",
-          "income": 20.69,
-          "expense": 0.1,
+          "income": "20.69",
+          "expense": "0.10",
           "count": 3
         },
         {
-          "month": "2026-02-01",
-          "income": 1012,
-          "expense": 59.97,
-          "count": 4
+          "month": "2026-03-01",
+          "income": "4000.10",
+          "expense": "494.50",
+          "count": 8
         },
         {
           "month": "2026-02-01",
-          "income": 225.54,
-          "expense": 1362.33,
+          "income": "1.23",
+          "expense": "0.00",
+          "count": 1
+        },
+        {
+          "month": "2026-02-01",
+          "income": "225.54",
+          "expense": "1362.33",
           "count": 10
         },
         {
           "month": "2026-02-01",
-          "income": 1.23,
-          "expense": 0,
-          "count": 1
+          "income": "1012.00",
+          "expense": "59.97",
+          "count": 4
         },
         {
           "month": "2026-01-01",
-          "income": 1000,
-          "expense": 0,
-          "count": 1
-        },
-        {
-          "month": "2026-01-01",
-          "income": 2550.4,
-          "expense": 1311.33,
+          "income": "2550.40",
+          "expense": "1311.33",
           "count": 9
         },
         {
+          "month": "2026-01-01",
+          "income": "1000.00",
+          "expense": "0.00",
+          "count": 1
+        },
+        {
           "month": "2025-12-01",
-          "income": 2500.1,
-          "expense": 0,
+          "income": "2500.10",
+          "expense": "0.00",
           "count": 1
         }
       ]
@@ -327,59 +327,59 @@ query {
           "balance": 560.57,
           "transactions": [
             {
-              "amount": 400,
+              "amount": "400.00",
               "createdAt": "2026-04-05T10:00:00.000Z"
             },
             {
-              "amount": 10,
+              "amount": "10.00",
               "createdAt": "2026-03-19T10:00:00.000Z"
             },
             {
-              "amount": 125,
+              "amount": "125.00",
               "createdAt": "2026-02-02T10:00:00.000Z"
             },
             {
-              "amount": 1800,
+              "amount": "1800.00",
               "createdAt": "2026-01-15T09:00:00.000Z"
             },
             {
-              "amount": 400,
+              "amount": "400.00",
               "createdAt": "2026-04-20T10:00:00.000Z"
             },
             {
-              "amount": 60,
+              "amount": "60.00",
               "createdAt": "2026-03-18T10:00:00.000Z"
             },
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-03-17T10:00:00.000Z"
             },
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-03-16T10:00:00.000Z"
             },
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-03-15T10:00:00.000Z"
             },
             {
-              "amount": 400,
+              "amount": "400.00",
               "createdAt": "2026-03-10T10:00:00.000Z"
             },
             {
-              "amount": 88.88,
+              "amount": "88.88",
               "createdAt": "2026-03-01T07:59:59.999Z"
             },
             {
-              "amount": 500,
+              "amount": "500.00",
               "createdAt": "2026-02-18T12:00:00.000Z"
             },
             {
-              "amount": 75.25,
+              "amount": "75.25",
               "createdAt": "2026-02-15T10:00:00.000Z"
             },
             {
-              "amount": 250,
+              "amount": "250.00",
               "createdAt": "2026-01-20T10:00:00.000Z"
             }
           ]
@@ -390,23 +390,23 @@ query {
           "balance": 309.4,
           "transactions": [
             {
-              "amount": 0.1,
+              "amount": "0.10",
               "createdAt": "2026-03-26T10:00:00.000Z"
             },
             {
-              "amount": 50,
+              "amount": "50.00",
               "createdAt": "2026-03-01T10:00:00.000Z"
             },
             {
-              "amount": 460,
+              "amount": "460.00",
               "createdAt": "2026-02-18T12:00:00.000Z"
             },
             {
-              "amount": 0.7,
+              "amount": "0.70",
               "createdAt": "2026-03-25T10:00:00.000Z"
             },
             {
-              "amount": 200,
+              "amount": "200.00",
               "createdAt": "2026-02-19T10:00:00.000Z"
             }
           ]
@@ -417,15 +417,15 @@ query {
           "balance": 116.67,
           "transactions": [
             {
-              "amount": 200,
+              "amount": "200.00",
               "createdAt": "2026-02-19T10:00:00.000Z"
             },
             {
-              "amount": 33.33,
+              "amount": "33.33",
               "createdAt": "2026-03-02T10:00:00.000Z"
             },
             {
-              "amount": 50,
+              "amount": "50.00",
               "createdAt": "2026-03-01T10:00:00.000Z"
             }
           ]
@@ -434,50 +434,50 @@ query {
       "monthlyStats": [
         {
           "month": "2026-04-01",
-          "income": 400,
-          "expense": 400,
+          "income": "400.00",
+          "expense": "400.00",
           "count": 2
         },
         {
           "month": "2026-03-01",
-          "income": 10,
-          "expense": 549.18,
+          "income": "10.00",
+          "expense": "549.18",
           "count": 7
         },
         {
           "month": "2026-03-01",
-          "income": 50.1,
-          "expense": 0.7,
+          "income": "50.10",
+          "expense": "0.70",
           "count": 3
         },
         {
           "month": "2026-03-01",
-          "income": 100,
-          "expense": 83.33,
+          "income": "100.00",
+          "expense": "83.33",
           "count": 3
         },
         {
           "month": "2026-02-01",
-          "income": 460,
-          "expense": 200,
+          "income": "460.00",
+          "expense": "200.00",
           "count": 2
         },
         {
           "month": "2026-02-01",
-          "income": 200,
-          "expense": 0,
+          "income": "200.00",
+          "expense": "0.00",
           "count": 1
         },
         {
           "month": "2026-02-01",
-          "income": 275,
-          "expense": 575.25,
+          "income": "275.00",
+          "expense": "575.25",
           "count": 4
         },
         {
           "month": "2026-01-01",
-          "income": 1800,
-          "expense": 250,
+          "income": "1800.00",
+          "expense": "250.00",
           "count": 2
         }
       ]
@@ -500,31 +500,31 @@ query {
           "balance": 927.23,
           "transactions": [
             {
-              "amount": 120,
+              "amount": "120.00",
               "createdAt": "2026-03-02T10:00:00.000Z"
             },
             {
-              "amount": 250,
+              "amount": "250.00",
               "createdAt": "2026-01-20T10:00:00.000Z"
             },
             {
-              "amount": 1000,
+              "amount": "1000.00",
               "createdAt": "2026-01-01T01:00:00.000Z"
             },
             {
-              "amount": 120,
+              "amount": "120.00",
               "createdAt": "2026-02-06T10:00:00.000Z"
             },
             {
-              "amount": 120,
+              "amount": "120.00",
               "createdAt": "2026-02-05T10:00:00.000Z"
             },
             {
-              "amount": 125,
+              "amount": "125.00",
               "createdAt": "2026-02-02T10:00:00.000Z"
             },
             {
-              "amount": 77.77,
+              "amount": "77.77",
               "createdAt": "2026-01-22T10:00:00.000Z"
             }
           ]
@@ -535,7 +535,7 @@ query {
           "balance": 300,
           "transactions": [
             {
-              "amount": 300,
+              "amount": "300.00",
               "createdAt": "2026-03-04T10:00:00.000Z"
             }
           ]
@@ -544,26 +544,26 @@ query {
       "monthlyStats": [
         {
           "month": "2026-03-01",
-          "income": 600,
-          "expense": 0,
+          "income": "600.00",
+          "expense": "0.00",
           "count": 2
         },
         {
           "month": "2026-03-01",
-          "income": 120,
-          "expense": 5000,
+          "income": "120.00",
+          "expense": "5000.00",
           "count": 2
         },
         {
           "month": "2026-02-01",
-          "income": 0,
-          "expense": 365,
+          "income": "0.00",
+          "expense": "365.00",
           "count": 3
         },
         {
           "month": "2026-01-01",
-          "income": 1250,
-          "expense": 77.77,
+          "income": "1250.00",
+          "expense": "77.77",
           "count": 3
         }
       ]
