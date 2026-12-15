@@ -6,7 +6,7 @@ export type TransactionType = "INCOMING" | "OUTCOMING" | "BETWEEN_USERS";
 @ObjectType()
 export class TransactionDto {
   @Field()
-  amount: number;
+  amount: string;
 
   @Field()
   createdAt: Date;
@@ -18,7 +18,7 @@ export class TransactionInfoDto {
   id: number;
 
   @Field()
-  amount: number;
+  amount: string;
 
   @Field(() => Int, { nullable: true })
   accountFromId: number | null;

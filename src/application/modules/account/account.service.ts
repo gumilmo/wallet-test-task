@@ -22,7 +22,7 @@ export class AccountService implements IAccountService {
       }));
 
     // TODO тяжелая трансформация. Сделать через запрос, возможно, на собесе если дойдет
-    const result = (await this.repository.getAccountsByUserId(userId))
+    const result: AccountDto[] = (await this.repository.getAccountsByUserId(userId))
       .map((a) => ({
         id: a.id,
         userId: a.userId,
@@ -37,15 +37,15 @@ export class AccountService implements IAccountService {
         userId: x.userId,
         currency: x.currency as Currency,
         balance:
-          x.incomingAmount.reduce((a, c) => a + c, 0) -
-          x.outcominAmount.reduce((a, c) => a + c, 0),
+          (x.incomingAmount.reduce((a, c) => a + c, 0) -
+			x.outcominAmount.reduce((a, c) => a + c, 0)).toFixed(2),
         transactions: [
           ...x.incomingTransaction.map((t) => ({
-            amount: Number(t.amount.toFixed(2)),
+            amount: t.amount.toFixed(2),
             createdAt: new Date(t.createdAt),
           })),
           ...x.outcomingTransaction.map((t) => ({
-            amount: t.amount.toNumber(),
+            amount: t.amount.toFixed(2),
             createdAt: new Date(t.createdAt),
           })),
         ],

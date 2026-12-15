@@ -15,7 +15,7 @@ export class AccountDto {
   currency: Currency;
 
   @Field(() => Float)
-  balance: number;
+  balance: string;
 
   @Field(() => [TransactionDto])
   transactions: TransactionDto[];
